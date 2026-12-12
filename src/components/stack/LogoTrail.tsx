@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { gsap, MOTION_OK } from "../../lib/gsap";
 import { TechTile } from "./TechTile";
-import { TECHS } from "./techs";
+import { TECHS, type Tech } from "./techs";
 
 interface LogoTrailProps {
   /** Label on the tape across the band. */
@@ -10,6 +10,8 @@ interface LogoTrailProps {
   /** Small "how to play" line under the tape, for mouse and for touch. */
   mouseHint: string;
   touchHint: string;
+  /** Tiles in drop order (reordered by emphasis). */
+  techs?: Tech[];
 }
 
 /** Distance (px) the pointer must travel before the next logo drops. */
@@ -21,13 +23,13 @@ const GAP = 90;
  * The falling tiles live in a body-level fixed layer (a portal), so smooth-scroll transforms
  * don't affect them. Works with touch drags too. Reduced motion: the band shows all tiles at rest.
  */
-export function LogoTrail({ hint, mouseHint, touchHint }: LogoTrailProps) {
+export function LogoTrail({ hint, mouseHint, touchHint, techs = TECHS }: LogoTrailProps) {
   const bandRef = useRef<HTMLDivElement | null>(null);
   const layerRef = useRef<HTMLDivElement | null>(null);
   const reduced = useMemo(() => !window.matchMedia(MOTION_OK).matches, []);
   const coarse = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   // Two of each so fast wiggles never run out of tiles.
-  const pool = useMemo(() => [...TECHS, ...TECHS], []);
+  const pool = useMemo(() => [...techs, ...techs], [techs]);
 
   useEffect(() => {
     if (reduced) return;
@@ -86,16 +88,16 @@ export function LogoTrail({ hint, mouseHint, touchHint }: LogoTrailProps) {
         <div className="dot-grid opacity-60" aria-hidden="true"></div>
         {reduced ? (
           <div className="relative flex flex-wrap justify-center gap-4 p-8">
-            {TECHS.map((t) => (
+            {techs.map((t) => (
               <TechTile key={t.name} tech={t} />
             ))}
           </div>
         ) : (
           <div className="pointer-events-none relative flex select-none flex-col items-center gap-3" aria-hidden="true">
-            <span className="-rotate-2 border-[1.5px] border-text-main bg-text-main px-5 py-2 [font-family:var(--font-mono)] text-[clamp(.85rem,1.6vw,1.05rem)] tracking-[0.04em] text-bg shadow-[4px_4px_0_var(--accent)]">
+            <span className="-rotate-2 rounded-full bg-text-main px-6 py-2 [font-family:var(--font-mono)] text-sm md:text-base tracking-[0.04em] text-bg">
               {hint}
             </span>
-            <span className="[font-family:var(--font-mono)] text-[.75rem] text-text-faint">{coarse ? touchHint : mouseHint}</span>
+            <span className="[font-family:var(--font-mono)] text-xs text-text-faint">{coarse ? touchHint : mouseHint}</span>
           </div>
         )}
       </div>

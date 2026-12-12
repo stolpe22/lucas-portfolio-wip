@@ -2,7 +2,7 @@
   "meta": {
     "lang": "en-US",
     "title": "Lucas Stolpe - Data Engineer & BI Analyst",
-    "description": "Portfolio of Lucas Henrique Stolpe, a data engineer in Cuiabá, Brazil: Airflow and dbt pipelines, Power BI, automation, and the DataHack Univag hackathon.",
+    "description": "Portfolio of Lucas Henrique Stolpe, a data and software engineer in Anápolis, Brazil: Airflow and dbt pipelines, Power BI, web systems, automation, and the DataHack Univag hackathon.",
     "favicon": "/favicon.svg"
   },
   "theme": {
@@ -47,9 +47,9 @@
     "wordmarkAlt": "Lucas Stolpe"
   },
   "hero": {
-    "eyebrow": "Cuiabá, Brazil",
-    "role": "Data Engineer & BI Analyst",
-    "description": "Today I'm a Data Engineer at Grupo OTG, where I build web dashboards, data pipelines, and APIs for data products, and in parallel I consult on data engineering for OUD Tecnologia. Before that I coordinated a software team for two and a half years and built a lot of Power BI dashboards. In 2026 I founded DataHack Univag.",
+    "eyebrow": "Anápolis, Brazil",
+    "role": "Data & Software Engineer",
+    "description": "Today I'm a Data Engineer at Grupo OTG, building pipelines on Google Cloud, and I consult on data engineering for OUD Tecnologia. I've been building web systems and APIs since 2021, from C#/.NET to React and TypeScript. I led the development team at WCOGEO for 2 years and 5 months, and in 2026 I founded DataHack Univag.",
     "photo": "/lucas_stolpe_photo.png",
     "photoAlt": "Portrait of Lucas Stolpe",
     "ctas": [
@@ -73,7 +73,7 @@
   "tour": {
     "eyebrow": "Pick where to start",
     "hints": {
-      "servicos": "{n} fronts, from data to decisions",
+      "servicos": "{n} kinds of work",
       "experiencia": "{n} of experience",
       "stack": "{n} tools — move your mouse",
       "projetos": "{n} projects and GitHub",
@@ -81,6 +81,9 @@
       "formacao": "postgraduate · PUC Minas",
       "marcos": "{n} career milestones",
       "contato": "let's talk"
+    },
+    "hintsEmpty": {
+      "projetos": "GitHub repositories"
     }
   },
   "about": {
@@ -95,13 +98,18 @@
       {
         "compute": "experience",
         "label": "of combined experience",
-        "help": "Sum of every work period, from my apprenticeship (2014) until today, not counting gaps between jobs. The strip shows each period on the timeline."
+        "help": "Sum of every work period, from my apprenticeship (2014) until today, not counting gaps between jobs. The strip shows each period on the timeline.",
+        "focus": [
+          "data",
+          "software"
+        ]
       },
       {
         "value": "16",
         "label": "years old at my first job writing code",
         "note": "Apprentice, maintaining an internal PHP system (2014).",
-        "help": "Itamarati Norte, Oct/2014: administrative assistant and programmer as an apprentice."
+        "help": "Itamarati Norte, Oct/2014: administrative assistant and programmer as an apprentice.",
+        "focus": []
       },
       {
         "compute": "ladder",
@@ -112,12 +120,19 @@
           "Coordinator"
         ],
         "label": "from intern to coordinator at WCOGEO",
-        "help": "From the C# internship (Feb/2021) to coordinating the projects team (Oct/2022). Computed from the timeline dates."
+        "help": "From the C# internship (Feb/2021) to coordinating the projects team (Oct/2022). Computed from the timeline dates.",
+        "focus": [
+          "software",
+          "lead"
+        ]
       },
       {
         "compute": "leadership",
         "label": "leading a technical team",
-        "help": "Time as Development Project Coordinator at WCOGEO (Oct/2022 to Feb/2025). The strip highlights that period."
+        "help": "Time as Development Project Coordinator at WCOGEO (Oct/2022 to Feb/2025). The strip highlights that period.",
+        "focus": [
+          "lead"
+        ]
       },
       {
         "compute": "companies",
@@ -127,7 +142,10 @@
       {
         "compute": "parallel",
         "label": "roles at the same time today",
-        "help": "Data Engineer at Grupo OTG and, in parallel, data engineering consulting for OUD Tecnologia."
+        "help": "Data Engineer at Grupo OTG and, in parallel, data engineering consulting for OUD Tecnologia.",
+        "focus": [
+          "data"
+        ]
       }
     ]
   },
@@ -135,7 +153,7 @@
     "sectionHead": {
       "eyebrow": "Services",
       "heading": "What I deliver",
-      "subheading": "Four fronts, from raw data to decisions. On your team or as a consultant, on demand or per project."
+      "subheading": "From raw data to decisions, from systems to teams. On your team or as a consultant, on demand or per project."
     },
     "items": [
       {
@@ -152,6 +170,11 @@
           "SQL",
           "Python",
           "Power BI"
+        ],
+        "art": "dashboards",
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -170,6 +193,10 @@
           "Docker",
           "AWS",
           "GCP"
+        ],
+        "art": "pipelines",
+        "focus": [
+          "data"
         ]
       },
       {
@@ -185,6 +212,11 @@
           "AWS Lambda",
           "GCP Cloud Run",
           "PostgreSQL"
+        ],
+        "art": "apis",
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -201,6 +233,71 @@
           "OpenAI API",
           "RAG",
           "MCP"
+        ],
+        "art": "automation",
+        "focus": [
+          "data",
+          "software"
+        ]
+      },
+      {
+        "title": "Custom web systems",
+        "problem": "A process running on spreadsheets, a legacy system that's hard to change, or no tool that fits how the company works.",
+        "deliver": [
+          "Complete web systems, from the database to the interface",
+          "Back end in C#/.NET or Python, front end in React and TypeScript",
+          "Deployment in Docker containers, version control, and CI/CD"
+        ],
+        "tools": [
+          "React",
+          "TypeScript",
+          "C# (.NET)",
+          "Python",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "art": "webapp",
+        "focus": [
+          "software"
+        ]
+      },
+      {
+        "title": "Technology project and team coordination",
+        "problem": "A tech project running late, a team without clear priorities, and business and IT speaking different languages.",
+        "deliver": [
+          "Project planning and tracking with Scrum/Kanban",
+          "A bridge between business areas and the technical team",
+          "Organizing teams and technical events (founder of DataHack Univag)"
+        ],
+        "tools": [
+          "Scrum",
+          "Kanban",
+          "ClickUp",
+          "Azure DevOps",
+          "BPMN",
+          "GitHub"
+        ],
+        "art": "teams",
+        "focus": [
+          "lead"
+        ]
+      },
+      {
+        "title": "Process mapping and improvement",
+        "problem": "Nobody knows exactly how the process works, so it can't be automated or measured.",
+        "deliver": [
+          "Business process design in BPMN",
+          "Requirements gathering with business teams",
+          "Indicators to track the process"
+        ],
+        "tools": [
+          "BPMN",
+          "Power BI",
+          "n8n"
+        ],
+        "art": "process",
+        "focus": [
+          "lead"
         ]
       }
     ]
@@ -224,6 +321,9 @@
           "dbt",
           "Airflow",
           "Data Storytelling"
+        ],
+        "focus": [
+          "data"
         ]
       },
       {
@@ -235,6 +335,10 @@
           "Claude Code",
           "AI agents with n8n",
           "OpenAI API"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -244,16 +348,24 @@
           "BigQuery",
           "SQL Server",
           "MySQL"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
         "category": "Cloud & Integration",
         "items": [
-          "GCP (Cloud Run Jobs, Cloud Run Services, BigQuery, Storage)",
+          "GCP (Cloud Run Jobs, Cloud Run Services, BigQuery, Pub/Sub, Storage)",
           "AWS (Lambda, S3)",
           "MinIO",
           "REST APIs",
           "Google Drive API"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -271,7 +383,11 @@
           "PM2",
           "Git",
           "GitHub",
-          "Bitbucket"
+          "Bitbucket",
+          "CI/CD"
+        ],
+        "focus": [
+          "software"
         ]
       },
       {
@@ -281,6 +397,10 @@
           "dbt docs",
           "Markdown",
           "Obsidian"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -290,7 +410,12 @@
           "TypeScript",
           "React",
           "Vue",
-          "C# (.NET)"
+          "C# (.NET)",
+          "Python (back end, REST APIs, FastAPI)",
+          "Java"
+        ],
+        "focus": [
+          "software"
         ]
       },
       {
@@ -303,6 +428,19 @@
           "Technical event organization",
           "Cross-functional communication",
           "Agile (Scrum/Kanban)"
+        ],
+        "focus": [
+          "lead"
+        ]
+      },
+      {
+        "category": "Task and team management",
+        "items": [
+          "ClickUp",
+          "Azure DevOps"
+        ],
+        "focus": [
+          "lead"
         ]
       }
     ]
@@ -322,12 +460,44 @@
         "end": null,
         "location": "Cuiabá, MT · Remote",
         "bullets": [
-          "Web dashboards built on data visualization (Tufte, Few) and usability (Nielsen) best practices",
-          "Proposed web dashboards instead of larger tools such as Microsoft Fabric when they aren't needed: more design freedom and lower cost",
-          "Robust data pipelines and API integrations",
-          "APIs that deliver data products",
-          "Process automation with Python and n8n",
-          "Collaboration with multidisciplinary data, technology, and operations teams"
+          {
+            "text": "Batch and streaming data pipelines on Google Cloud, with real-time ingestion through Pub/Sub",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Data modeling, transformation, and querying in BigQuery as the analytical data warehouse",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Data jobs and services on Cloud Run, with code shipped through CI/CD",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "REST APIs that deliver data products and integrate systems",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Web dashboards in React and TypeScript following visualization best practices (Tufte, Few), proposed instead of tools like Microsoft Fabric to cut license costs",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          "Process automation with Python and n8n"
+        ],
+        "highlight": [
+          "data",
+          "software"
         ]
       },
       {
@@ -338,11 +508,41 @@
         "location": "Cuiabá, MT",
         "bullets": [
           "Data engineering consulting alongside Grupo OTG: fixed-term contract from April to October 2026, and since then as a freelancer, on demand and per project",
-          "Rolled out dbt and Airflow in the data infrastructure",
-          "Data pipeline architecture design for other projects",
-          "Data requirements gathering with business teams",
-          "Exploratory data analysis",
-          "Power BI and web dashboards"
+          {
+            "text": "Rolled out dbt and Airflow in the data infrastructure",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Data pipeline architecture design for other projects",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Data requirements gathering with business teams",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Exploratory data analysis",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Power BI and web dashboards",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -352,11 +552,35 @@
         "end": "2025-10",
         "location": "Anápolis, GO",
         "bullets": [
-          "Requirements gathering and definition of KPIs and strategic indicators with business teams",
+          {
+            "text": "Requirements gathering and definition of KPIs and strategic indicators with business teams",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
           "Interactive dashboards and reports in Power BI",
-          "Data analysis to support decisions, identifying trends, opportunities, and risks",
-          "Ensuring consistency and quality of reported information",
-          "Working with product, technology, and other teams on data-driven solutions"
+          {
+            "text": "Data analysis to support decisions, identifying trends, opportunities, and risks",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Ensuring consistency and quality of reported information",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Working with product, technology, and other teams on data-driven solutions",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -367,11 +591,40 @@
         "location": "Cuiabá, MT",
         "bullets": [
           "Planning and building dashboards for decision support",
-          "Maintenance and optimization of data pipelines",
-          "Data analysis and cleaning together with the data engineering team",
-          "Cloud Functions with AWS Lambda and Google Cloud Run Jobs",
-          "Support in creating and maintaining dbt models for data transformation",
-          "Automated data collection through web scraping"
+          {
+            "text": "Maintenance and optimization of data pipelines",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Data analysis and cleaning together with the data engineering team",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Cloud Functions with AWS Lambda and Google Cloud Run Jobs",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Support in creating and maintaining dbt models for data transformation",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Automated data collection through web scraping",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -385,14 +638,52 @@
           "roleChange": true
         },
         "bullets": [
-          "Coordinating teams on software and automation projects",
-          "Building systems with React, TypeScript, C#, and Python",
-          "Strategic dashboards and reports in Power BI",
-          "PM2, Docker, and Python scripts for automation and infrastructure",
-          "Spatial data management with PostgreSQL + PostGIS",
-          "Process design with BPMN and technical documentation on GitHub"
+          {
+            "text": "Coordinating teams on software and automation projects",
+            "focus": [
+              "lead"
+            ]
+          },
+          {
+            "text": "Building systems with React, TypeScript, C#, and Python",
+            "focus": [
+              "software",
+              "lead"
+            ]
+          },
+          {
+            "text": "Strategic dashboards and reports in Power BI",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "PM2, Docker, and Python scripts for automation and infrastructure",
+            "focus": [
+              "software",
+              "lead"
+            ]
+          },
+          {
+            "text": "Spatial data management with PostgreSQL + PostGIS",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Process design with BPMN and technical documentation on GitHub",
+            "focus": [
+              "lead"
+            ]
+          }
         ],
-        "leadership": true
+        "leadership": true,
+        "highlight": [
+          "software",
+          "lead"
+        ]
       },
       {
         "role": "Software Developer",
@@ -406,10 +697,34 @@
         },
         "bullets": [
           "Development and maintenance of C# (.NET Core) applications",
-          "Maintenance of property valuation/IPTU tax software and data collection software",
-          "Interactive dashboards with Power BI and SQL Server, synced through the Power BI Gateway",
-          "Relational databases: SQL Server and PostgreSQL",
-          "Team collaboration with SourceTree and Git"
+          {
+            "text": "Maintenance of property valuation/IPTU tax software and data collection software",
+            "focus": [
+              "software"
+            ]
+          },
+          {
+            "text": "Interactive dashboards with Power BI and SQL Server, synced through the Power BI Gateway",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Relational databases: SQL Server and PostgreSQL",
+            "focus": [
+              "software"
+            ]
+          },
+          {
+            "text": "Team collaboration with SourceTree and Git",
+            "focus": [
+              "software"
+            ]
+          }
+        ],
+        "highlight": [
+          "software"
         ]
       },
       {
@@ -423,7 +738,10 @@
         },
         "bullets": [
           "Advanced C# methods and frontend development",
-          "Support in system maintenance and SQL Server usage"
+          {
+            "text": "Support in system maintenance and SQL Server usage",
+            "focus": []
+          }
         ]
       },
       {
@@ -433,9 +751,15 @@
         "end": "2020-02",
         "location": "Cuiabá, MT",
         "bullets": [
-          "Technical support and customer service for ERP systems",
+          {
+            "text": "Technical support and customer service for ERP systems",
+            "focus": []
+          },
           "Internal process automation, cutting execution time by up to 80%",
-          "Internal tools with HTML, CSS, and JavaScript; Firebird database (IBExpert)"
+          {
+            "text": "Internal tools with HTML, CSS, and JavaScript; Firebird database (IBExpert)",
+            "focus": []
+          }
         ]
       },
       {
@@ -445,9 +769,15 @@
         "end": "2016-10",
         "location": "Cuiabá, MT",
         "bullets": [
-          "Maintenance of an internal control system",
+          {
+            "text": "Maintenance of an internal control system",
+            "focus": []
+          },
           "Web development with HTML, CSS, JS, and PHP; migration from XAMPP to IIS",
-          "MySQL database"
+          {
+            "text": "MySQL database",
+            "focus": []
+          }
         ]
       }
     ]
@@ -509,6 +839,12 @@
         "kind": "education",
         "title": "Postgraduate degree in Data Engineering",
         "description": "Specialization completed at PUC Minas."
+      },
+      {
+        "date": "2026-11",
+        "kind": "event",
+        "title": "Dataria selected by Hub Goiás",
+        "description": "The data community I founded was one of the 20 chosen in Hub Goiás's public call, run by the Goiás State Government: 4th place among the 9 emerging communities."
       }
     ]
   },
@@ -529,10 +865,33 @@
         "kind": "Volunteer",
         "bullets": [
           "Conceived and founded, with Alessandra Paz and Germano Manente Netto, a hackathon focused on data engineering, approved by the university's coordination and board",
-          "8 teams building a full pipeline in one day, from ingestion to visualization, on dropout rates in higher education in Mato Grosso (\"Rota do Diploma\" challenge, public INEP and IBGE data)",
-          "Defined the judging criteria: exploratory analysis, pipeline architecture, analytical layers, code quality, and strategic use of technology",
-          "Built the event platform: team draw balanced by semester and GPA, team swaps, judge access with rubric scorecards and averages by phase, criterion, and judge, and a ranking with podium and \"reveal mode\"",
-          "Coordinated volunteer mentors and judging panels; final ranking ready right after the pitches"
+          {
+            "text": "8 teams building a full pipeline in one day, from ingestion to visualization, on dropout rates in higher education in Mato Grosso (\"Rota do Diploma\" challenge, public INEP and IBGE data)",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Defined the judging criteria: exploratory analysis, pipeline architecture, analytical layers, code quality, and strategic use of technology",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Built the system that ran the event: a participant area with team, materials and deliverables, balanced team draw and team switches, judge logins with roles and RLS, rubric scorecards, and a live ranking with podium",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Coordinated the judging panel and volunteer mentors: wrote the scorecards, briefed each judge on what to assess and how, and judged as well; final ranking ready right after the pitches",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          }
         ],
         "facts": [
           {
@@ -643,6 +1002,107 @@
     },
     "items": [
       {
+        "name": "Dataria",
+        "subtitle": "Data community selected by the Goiás State Government through Hub Goiás",
+        "description": "An open data community in Goiás that I founded and lead with Fabiana D'Agostino, with monthly meetups, hands-on workshops, and its own platform that I built, with an MCP server. One of the 20 communities selected in Hub Goiás's public call: 4th among the 9 emerging ones.",
+        "focusText": {
+          "data": "An open data community in Goiás that I founded: data engineering, BI, data science, and AI, with monthly meetups and hands-on workshops, like building a pipeline or a RAG from scratch. One of the 20 communities selected by Hub Goiás, the state government's innovation hub.",
+          "software": "I built the community's landing page, with the meetup schedule, the code of conduct, and the way in. Dataria, which I founded, was one of the 20 communities selected by Hub Goiás, the state government's innovation hub.",
+          "lead": "I founded the community, wrote the application to Hub Goiás's public call, and lead it with Fabiana D'Agostino. We were one of the 20 communities selected statewide, 4th among the 9 emerging ones (score 25.33), approved while still at the proposal stage."
+        },
+        "visibility": "public",
+        "tech": [],
+        "matchKeywords": [
+          "dataria"
+        ],
+        "focus": [
+          "data",
+          "software",
+          "lead"
+        ],
+        "links": [
+          {
+            "label": "dataria.club",
+            "href": "https://dataria.club/"
+          },
+          {
+            "label": "Official result",
+            "href": "https://hubgoias.org/wp-content/uploads/2026/11/27.11.Chamamento-Comunidades-Resultado-Final.docx.pdf"
+          }
+        ]
+      },
+      {
+        "name": "Dataria community platform",
+        "subtitle": "The community's site, live at comunidade.dataria.club",
+        "description": "Profiles with per-field visibility, a searchable member network, matching between people who want to learn and people who can teach, meetups with attendance and calendar, help requests, a job board, and achievements. Three roles (member, organizer, and coordinator) enforced on the server, and an MCP server that lets an AI assistant do all of it, from sign-up to managing posts, with the same permissions.",
+        "focusText": {
+          "software": "An installable React app, a Python (FastAPI) API, PostgreSQL, and Docker, with automated tests, automatic deploys, and daily backups. Role-based permissions enforced on the server and an MCP server: everything the site does, from sign-up to managing posts, can also be done through an AI assistant, following the same roles.",
+          "data": "A coordinator dashboard with figures, a map of Goiás by municipality, and charts of the sign-up answers, with filters that also apply to the exported spreadsheet. The matching between people who want to learn and people who can teach handles nicknames and typos. All of it is also reachable through an MCP server, respecting the roles."
+        },
+        "visibility": "public",
+        "tech": [
+          "React",
+          "Python (FastAPI)",
+          "PostgreSQL",
+          "Docker",
+          "MCP server"
+        ],
+        "matchKeywords": [
+          "dataria-comunidade"
+        ],
+        "focus": [
+          "software",
+          "data"
+        ],
+        "resume": [
+          "software",
+          "data"
+        ],
+        "links": [
+          {
+            "label": "comunidade.dataria.club",
+            "href": "https://comunidade.dataria.club/"
+          }
+        ]
+      },
+      {
+        "name": "DataHack Univag",
+        "subtitle": "The data hackathon I founded and coordinated",
+        "description": "I ran the event from start to finish, from approval with the university's leadership to the final result. I wrote the scorecards, briefed the judges and mentors on what to assess and how at each stage, coordinated the judging teams, and judged as well. It brought together 41 participants in 8 teams and 13 people on the panel and organizing team, and the result was out right after the last pitch.",
+        "visibility": "public",
+        "tech": [],
+        "matchKeywords": [
+          "datahack-evento"
+        ],
+        "focus": [
+          "lead"
+        ],
+        "resume": false,
+        "links": [
+          {
+            "label": "Event wall",
+            "href": "https://datahack.com.br/mural"
+          }
+        ]
+      },
+      {
+        "name": "DataHack Univag Platform",
+        "subtitle": "The system that ran the hackathon end to end",
+        "description": "The system that ran DataHack: participants saw their team and the materials and posted their deliverables; judges had role-based logins, with RLS, and scored in real time. The ranking and the podium were ready right after the last pitch.",
+        "focusText": {
+          "software": "A participant area with team view, leader choice, team switches, and links to deliverables and the GitHub repository. Judge logins with role-based access and RLS, scoring per stage and per pitch, and a ranking with podium computed in real time."
+        },
+        "visibility": "private",
+        "tech": [],
+        "matchKeywords": [
+          "datahack"
+        ],
+        "focus": [
+          "software"
+        ],
+        "resume": false
+      },
+      {
         "name": "Real Estate Data Pipeline",
         "subtitle": "Collection, modeling, and analytics",
         "description": "Collects, cleans, models (SCD2), orchestrates, and documents Zap Imóveis listings. Scraping is asynchronous with Playwright, data lands in PostgreSQL, and history is kept with incremental dbt models orchestrated by Airflow.",
@@ -661,6 +1121,9 @@
           "real-estate",
           "realestate",
           "scd2"
+        ],
+        "focus": [
+          "data"
         ]
       },
       {
@@ -676,6 +1139,10 @@
           "powerbi",
           "power-bi",
           "autodoc"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -696,6 +1163,10 @@
           "whatsapp",
           "glpi",
           "agente"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       }
     ]
@@ -817,10 +1288,10 @@
   "contact": {
     "eyebrow": "Contact",
     "heading": "Got a data challenge? Let's talk.",
-    "message": "I'm open to data engineering roles and to consulting work, on demand or per project. Email or WhatsApp is the fastest way to reach me.",
+    "message": "I'm open to remote and on-site roles in data and software engineering, and to consulting work, on demand or per project. Email or WhatsApp is the fastest way to reach me.",
     "email": "stolpe02@gmail.com",
     "phone": "+55 (65) 99248-6638",
-    "location": "Cuiabá, MT, Brazil",
+    "location": "Anápolis, Brazil",
     "whatsapp": "https://wa.me/5565992486638",
     "linkedin": "https://www.linkedin.com/in/lucas-henrique-s-a498b3a1/",
     "github": "https://github.com/stolpe22"
@@ -1012,6 +1483,73 @@
       "stackHint": "a few of my skills…",
       "stackMouse": "(move your mouse)",
       "stackTouch": "(drag your finger)"
+    },
+    "focus": {
+      "title": "Get to know me as",
+      "all": "Everything",
+      "allShort": "All",
+      "empty": "Nothing from this section for this focus.",
+      "showAll": "See everything"
+    },
+    "search": {
+      "trigger": "Search",
+      "label": "Search the portfolio",
+      "placeholder": "Search a technology: Python, dbt, React…",
+      "yes": "Yes, I work with {q}.",
+      "mentioned": "“{q}” shows up in my background.",
+      "count": "{n} results",
+      "countOne": "1 result",
+      "no": "I couldn't find “{q}” in my background.",
+      "noAction": "Get in touch",
+      "suggestionsTitle": "Try",
+      "suggestions": [
+        "Python",
+        "dbt",
+        "BigQuery",
+        "React",
+        "C#",
+        "Power BI",
+        "Scrum"
+      ],
+      "close": "Close",
+      "hint": "↑↓ move · Enter open · Esc close",
+      "sections": {
+        "skills": "Tools",
+        "experience": "Experience",
+        "services": "Services",
+        "projects": "Projects",
+        "initiatives": "DataHack"
+      },
+      "fuzzy": "Showing results for “{q}”."
+    }
+  },
+  "focusProfiles": {
+    "data": {
+      "label": "Data Engineering",
+      "short": "Data",
+      "heroRole": "Data Engineer",
+      "heroDescription": "Data Engineer at Grupo OTG, building batch and streaming pipelines on Google Cloud with BigQuery, Pub/Sub, Airflow, and dbt. In parallel, I set up data infrastructure as a consultant. Postgraduate degree in Data Engineering from PUC Minas and founder of DataHack Univag.",
+      "resumeHeadline": "Data Engineer · GCP · Airflow · dbt · Python",
+      "resumeSummary": "Data Engineer with a postgraduate degree in Data Engineering (PUC Minas) and 5+ years working with data and software. I build batch and streaming pipelines on Google Cloud with BigQuery, Pub/Sub, Cloud Run, Airflow, dbt, Python and SQL, shipping code through CI/CD and Docker. I set up dbt and Airflow from scratch as a consultant and led a development team for over 2 years. I apply AI to data products (agents, RAG, MCP servers). Founder of DataHack Univag.",
+      "resumeFileSuffix": "Data"
+    },
+    "software": {
+      "label": "Software Engineering",
+      "short": "Software",
+      "heroRole": "Software Engineer",
+      "heroDescription": "I've been building web systems and APIs since 2021: I started with C#/.NET, moved on to React and TypeScript, and today I ship APIs and web dashboards for data products at Grupo OTG. I also built the DataHack Univag platform, with team draws, rubric-based judging, and a live ranking.",
+      "resumeHeadline": "Software Engineer · React · TypeScript · C#/.NET · Python",
+      "resumeSummary": "Software Engineer with 5+ years building systems, from C#/.NET applications to React and TypeScript front-ends, Python REST APIs and Docker services shipped through CI/CD. I led the development team at WCOGEO for over 2 years and now build APIs and web dashboards for data products at Grupo OTG. I built the DataHack Univag event platform. Postgraduate degree in Data Engineering (PUC Minas), which adds strong database, modeling and integration skills.",
+      "resumeFileSuffix": "Software"
+    },
+    "lead": {
+      "label": "Team Lead",
+      "short": "Team Lead",
+      "heroRole": "Technology Team Lead",
+      "heroDescription": "I joined WCOGEO as a C# intern and in under two years I was coordinating the development team, a role I held for 2 years and 5 months. I bridge business and technology: requirements gathering, BPMN processes, prioritization, and delivery. In 2026 I founded and ran DataHack Univag from start to finish, with 41 participants and 13 people on the judging panel and organizing team. I wrote the scorecards, briefed and coordinated the judges and mentors, and judged as well.",
+      "resumeHeadline": "Technology Team Lead · Data and Software",
+      "resumeSummary": "Technology team lead with a strong technical background: led the development team at WCOGEO for 2 years and 5 months, after going from intern to coordinator in under two years. I bridge business and engineering through requirements gathering, BPMN process design and agile methods (Scrum/Kanban). Founded and ran DataHack Univag from start to finish, from university approval to coordinating the judging panel, and founded Dataria, a data community selected by Hub Goiás. Currently a Data Engineer, which keeps my technical view current on cloud, data and AI.",
+      "resumeFileSuffix": "Lead"
     }
   }
 }

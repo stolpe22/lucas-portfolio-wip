@@ -70,7 +70,7 @@ function MiniTimeline({ all, mine, dates }: { all: ExperienceItem[]; mine: Exper
       </div>
       <div className="relative mt-1 h-4">
         {ticks.map((y) => (
-          <span key={y} className="absolute -translate-x-1/2 [font-family:var(--font-mono)] text-[.62rem] text-text-faint" style={{ left: `${pct(y * 12)}%` }}>
+          <span key={y} className="absolute -translate-x-1/2 [font-family:var(--font-mono)] text-xs text-text-faint" style={{ left: `${pct(y * 12)}%` }}>
             {y}
           </span>
         ))}
@@ -86,11 +86,11 @@ function Bullets({ bullets }: { bullets: string[] }) {
   const shown = open || hidden <= 0 ? bullets : bullets.slice(0, VISIBLE_BULLETS);
   return (
     <>
-      <ul className="mt-2.5 flex flex-col gap-1.5">
+      <ul className="mt-3 flex flex-col gap-2">
         {shown.map((bullet) => (
           <li
             key={bullet}
-            className="relative pl-4 text-[.94rem] leading-relaxed text-text-muted before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-text-faint"
+            className="relative pl-4 text-base leading-relaxed text-text-muted before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-text-faint"
           >
             {bullet}
           </li>
@@ -105,7 +105,7 @@ function Bullets({ bullets }: { bullets: string[] }) {
             requestAnimationFrame(() => ScrollTrigger.refresh());
           }}
           aria-expanded={open}
-          className="mt-2 inline-flex h-7 min-w-7 items-center justify-center border border-text-main px-2 [font-family:var(--font-mono)] text-[.72rem] text-text-main transition-colors hover:bg-text-main hover:text-bg"
+          className="mt-2 inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-border-strong px-2 [font-family:var(--font-mono)] text-xs text-text-main transition-colors hover:bg-text-main hover:text-bg"
         >
           {open ? "−" : `+${hidden}`}
         </button>
@@ -142,9 +142,9 @@ function CompanyCard({
       {/* Dimming veil, animated as the next card slides over this one. */}
       <div data-veil className="pointer-events-none absolute inset-0 z-10 bg-bg opacity-0" aria-hidden="true"></div>
 
-      <div className="grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-10">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
         <header>
-          <div className="flex items-center gap-3 [font-family:var(--font-mono)] text-[.75rem] text-text-faint">
+          <div className="flex items-center gap-3 [font-family:var(--font-mono)] text-xs text-text-faint">
             <span className="text-accent">
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
@@ -152,10 +152,10 @@ function CompanyCard({
               <span className="tag-now">{ui.liveStatus}</span>
             ) : null}
           </div>
-          <h3 data-card-title className="mt-3 [font-family:var(--font-heading)] text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-[1.1]">
+          <h3 data-card-title className="mt-3 [font-family:var(--font-heading)] text-xl md:text-2xl font-semibold leading-[1.1]">
             {group.company}
           </h3>
-          <div className="mt-2 text-[.9rem] text-text-muted">
+          <div className="mt-2 text-sm text-text-muted">
             {group.location} · {formatDuration(monthsBetween(first.start, last.end), dates)}
           </div>
           <div className="mt-6">
@@ -167,14 +167,14 @@ function CompanyCard({
           {group.items.map((item) => (
             <div key={`${item.role}-${item.start}`} data-role>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h4 className="text-[1.02rem] font-semibold text-text-main">{item.role}</h4>
+                <h4 className="text-base font-semibold text-text-main">{item.role}</h4>
                 {item.movement?.promotion ? (
                   <span className="tag text-accent">
                     ↑ {ui.promotionLabel}
                   </span>
                 ) : null}
               </div>
-              <div className="mt-1 [font-family:var(--font-mono)] text-[.78rem] text-text-faint">
+              <div className="mt-1 [font-family:var(--font-mono)] text-xs text-text-faint">
                 {formatPeriod(item.start, item.end, dates)} · {formatDuration(monthsBetween(item.start, item.end), dates)}
               </div>
               <Bullets bullets={item.bullets} />
@@ -277,7 +277,7 @@ export function Experience({ experience, ui, dates, onOpenMilestones }: Experien
       <button
         type="button"
         onClick={onOpenMilestones}
-        className="btn btn-ghost group mb-14 mt-6"
+        className="btn btn-ghost group mb-16 mt-6"
       >
         <MilestonesIcon />
         {ui.openMilestones}
@@ -286,7 +286,7 @@ export function Experience({ experience, ui, dates, onOpenMilestones }: Experien
         </span>
       </button>
 
-      <div ref={stackRef} className="flex flex-col gap-6 lg:gap-10">
+      <div ref={stackRef} className="flex flex-col gap-6 lg:gap-12">
         {groups.map((group, index) => (
           <CompanyCard key={`${group.company}-${index}`} group={group} all={experience.items} index={index} total={groups.length} ui={ui} dates={dates} />
         ))}

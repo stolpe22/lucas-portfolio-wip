@@ -67,10 +67,10 @@ export function CareerTimeline({ items, dates, caption, ariaLabel, onSelect }: C
             className={`group ${GRID} items-center py-2 text-left transition-colors hover:bg-surface-2`}
           >
             <span className="min-w-0 pl-1">
-              <span className="block truncate text-[.85rem] font-medium text-text-main group-hover:text-accent" title={row.company}>
+              <span className="block truncate text-sm font-medium text-text-main group-hover:text-accent" title={row.company}>
                 {row.company}
               </span>
-              <span className="block whitespace-nowrap [font-family:var(--font-mono)] text-[.68rem] text-text-faint sm:hidden">
+              <span className="block whitespace-nowrap [font-family:var(--font-mono)] text-xs text-text-faint sm:hidden">
                 {formatDuration(workedMonths(row.items), dates)}
               </span>
             </span>
@@ -89,7 +89,7 @@ export function CareerTimeline({ items, dates, caption, ariaLabel, onSelect }: C
                 );
               })}
             </span>
-            <span className="hidden whitespace-nowrap text-right [font-family:var(--font-mono)] text-[.75rem] text-text-muted sm:block">
+            <span className="hidden whitespace-nowrap text-right [font-family:var(--font-mono)] text-xs text-text-muted sm:block">
               {formatDuration(workedMonths(row.items), dates)}
             </span>
           </button>
@@ -103,7 +103,7 @@ export function CareerTimeline({ items, dates, caption, ariaLabel, onSelect }: C
           {ticks.map((year, index) => (
             <span
               key={year}
-              className={`absolute top-1 -translate-x-1/2 [font-family:var(--font-mono)] text-[.68rem] text-text-faint ${
+              className={`absolute top-1 -translate-x-1/2 [font-family:var(--font-mono)] text-xs text-text-faint ${
                 index % 2 === 1 ? "hidden sm:inline" : ""
               }`}
               style={{ left: `${pct(year * 12)}%` }}
@@ -113,7 +113,7 @@ export function CareerTimeline({ items, dates, caption, ariaLabel, onSelect }: C
           ))}
         </span>
       </div>
-      <figcaption className="mt-2 text-[.8rem] text-text-faint">{caption}</figcaption>
+      <figcaption className="mt-2 text-sm text-text-faint">{caption}</figcaption>
     </figure>
   );
 }

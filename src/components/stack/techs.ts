@@ -1,9 +1,11 @@
+import type { Focus, FocusId } from "../../types/content";
 import {
   siAmazons3,
   siApacheairflow,
   siAwslambda,
   siDbt,
   siDocker,
+  siDotnet,
   siGit,
   siGooglebigquery,
   siGooglecloud,
@@ -30,6 +32,7 @@ export const TECHS: Tech[] = [
   { name: "JavaScript", icon: siJavascript },
   { name: "TypeScript", icon: siTypescript },
   { name: "React", icon: siReact },
+  { name: "C# / .NET", icon: siDotnet },
   { name: "Power BI", glyph: "powerbi" },
   { name: "dbt", icon: siDbt },
   { name: "Airflow", icon: siApacheairflow },
@@ -45,3 +48,17 @@ export const TECHS: Tech[] = [
   { name: "pandas", icon: siPandas },
   { name: "Git", icon: siGit },
 ];
+
+/** Tiles that come first under each emphasis ("lead" keeps the default order). */
+const PRIORITY: Partial<Record<FocusId, string[]>> = {
+  software: ["React", "TypeScript", "C# / .NET", "Docker", "PostgreSQL"],
+  data: ["BigQuery", "Airflow", "dbt", "Python"],
+};
+
+/** The same tiles, reordered so the ones that matter for the emphasis drop first. */
+export function techsFor(focus: Focus): Tech[] {
+  const first = focus === "all" ? undefined : PRIORITY[focus];
+  if (!first) return TECHS;
+  const rank = (t: Tech) => (first.includes(t.name) ? first.indexOf(t.name) : first.length);
+  return [...TECHS].sort((a, b) => rank(a) - rank(b));
+}

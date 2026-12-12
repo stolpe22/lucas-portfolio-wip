@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import type { SiteContent } from "../../types/content";
 import { gsap, MOTION_OK, useGSAP } from "../../lib/gsap";
-import { useSplitReveal } from "../../hooks/useFx";
 import { ServiceArt } from "./ServiceArt";
 
 const PIN_ROW = `(min-width: 1024px) and (min-height: 760px) and ${MOTION_OK}`;
@@ -21,7 +20,6 @@ export function Services({ services, ui }: ServicesProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const counterRef = useRef<HTMLSpanElement | null>(null);
   const barRef = useRef<HTMLSpanElement | null>(null);
-  const headingRef = useSplitReveal<HTMLHeadingElement>(services.sectionHead.heading);
   const total = services.items.length;
 
   useGSAP(
@@ -113,20 +111,19 @@ export function Services({ services, ui }: ServicesProps) {
     <section
       ref={sectionRef}
       id="servicos"
-      className="relative scroll-mt-16 overflow-hidden py-16 md:py-24 pinrow:flex pinrow:h-screen pinrow:flex-col pinrow:justify-center pinrow:pb-6 pinrow:pt-20"
+      className="relative scroll-mt-16 overflow-hidden py-16 md:py-24 pinrow:flex pinrow:h-screen pinrow:flex-col pinrow:justify-center pinrow:pb-6 pinrow:pt-24"
     >
       <div className="container-shell">
-        <div className="grid gap-6 border-t border-border-strong pt-6 md:grid-cols-[180px_1fr] md:gap-10">
+        <div className="grid gap-6 border-t border-border-strong pt-6 md:grid-cols-[180px_1fr] md:gap-12">
           <div className="label-mono">{services.sectionHead.eyebrow}</div>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[680px]">
               <h2
-                ref={headingRef}
-                className="[font-family:var(--font-heading)] text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em]"
+                className="[font-family:var(--font-heading)] text-2xl md:text-3xl font-semibold leading-[1.05] tracking-[-0.02em]"
               >
                 {services.sectionHead.heading}
               </h2>
-              {services.sectionHead.subheading ? <p className="mt-3 text-[1.02rem] text-text-muted">{services.sectionHead.subheading}</p> : null}
+              {services.sectionHead.subheading ? <p className="mt-3 text-base text-text-muted">{services.sectionHead.subheading}</p> : null}
             </div>
             {/* Desktop progress: 01 / 04 and a line that fills while the cards travel. */}
             <div className="hidden items-center gap-3 [font-family:var(--font-mono)] text-sm text-text-muted pinrow:flex" aria-hidden="true">
@@ -142,42 +139,42 @@ export function Services({ services, ui }: ServicesProps) {
         </div>
       </div>
 
-      <div className="mt-10 pinrow:mt-8 pinrow:overflow-hidden">
+      <div className="mt-12 pinrow:mt-8 pinrow:overflow-hidden">
         <div
           ref={trackRef}
-          className="mx-auto flex max-w-[1120px] flex-col gap-5 px-[clamp(16px,5vw,56px)] deskgrid:grid deskgrid:grid-cols-2 deskgrid:grid-rows-[repeat(2,minmax(0,1fr))_auto] deskgrid:gap-6 pinrow:mx-0 pinrow:w-max pinrow:max-w-none pinrow:flex-row pinrow:items-stretch pinrow:gap-6 pinrow:pl-[max(clamp(16px,5vw,56px),calc((100vw-1120px)/2+clamp(16px,5vw,56px)))] pinrow:pr-[22vw]"
+          className="mx-auto flex max-w-[1120px] flex-col gap-6 px-[clamp(16px,5vw,56px)] deskgrid:grid deskgrid:grid-cols-2 deskgrid:grid-rows-[repeat(2,minmax(0,1fr))_auto] deskgrid:gap-6 pinrow:mx-0 pinrow:w-max pinrow:max-w-none pinrow:flex-row pinrow:items-stretch pinrow:gap-6 pinrow:pl-[max(clamp(16px,5vw,56px),calc((100vw-1120px)/2+clamp(16px,5vw,56px)))] pinrow:pr-[22vw]"
         >
           {services.items.map((item, index) => (
             <article
               key={item.title}
               data-service
-              className="card-hard spotlight group relative flex shrink-0 flex-col p-6 md:p-7 pinrow:w-[min(40vw,520px)]"
+              className="card-hard group relative flex shrink-0 flex-col p-6 md:p-8 pinrow:w-[min(40vw,520px)]"
             >
               <div className="flex items-start justify-between gap-4" title={ui.label}>
-                <ServiceArt kind={index} />
-                <span className="[font-family:var(--font-display)] text-[2.6rem] font-semibold leading-none text-accent/25 transition-colors group-hover:text-accent">
+                <ServiceArt kind={item.art} />
+                <span className="[font-family:var(--font-display)] text-3xl font-semibold leading-none text-accent/25 transition-colors group-hover:text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="mt-4 [font-family:var(--font-heading)] text-[1.45rem] font-semibold leading-tight">{item.title}</h3>
-              <p className="mt-3 text-[.98rem] leading-relaxed text-text-muted">
+              <h3 className="mt-4 [font-family:var(--font-heading)] text-xl font-semibold leading-tight">{item.title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-text-muted">
                 <span className="label-mono mb-1 block">{ui.problem}</span>
                 {item.problem}
               </p>
               <div className="mt-4">
                 <span className="label-mono mb-2 block">{ui.deliver}</span>
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-col gap-2">
                   {item.deliver.map((d) => (
                     <li
                       key={d}
-                      className="relative pl-4 text-[.95rem] leading-snug text-text-main before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:bg-accent"
+                      className="relative pl-4 text-base leading-snug text-text-main before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:bg-accent"
                     >
                       {d}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="mt-auto pt-5 [font-family:var(--font-mono)] text-[.78rem] leading-relaxed text-text-faint">{item.tools.join("  ·  ")}</div>
+              <div className="mt-auto pt-6 [font-family:var(--font-mono)] text-xs leading-relaxed text-text-faint">{item.tools.join("  ·  ")}</div>
             </article>
           ))}
 
@@ -185,9 +182,9 @@ export function Services({ services, ui }: ServicesProps) {
           <a
             href="#contato"
             data-service
-            className="group flex shrink-0 flex-col justify-center border-[1.5px] border-text-main bg-accent p-8 text-on-accent shadow-[6px_6px_0_var(--text)] transition-[transform,box-shadow] hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[9px_9px_0_var(--text)] deskgrid:col-span-2 pinrow:w-[min(26vw,320px)]"
+            className="group flex shrink-0 flex-col justify-center rounded-card border border-accent bg-accent p-8 text-on-accent transition-colors hover:bg-text-main hover:text-bg deskgrid:col-span-2 pinrow:w-[min(26vw,320px)]"
           >
-            <span className="[font-family:var(--font-heading)] text-[1.6rem] font-semibold leading-tight">{ui.cta}</span>
+            <span className="[font-family:var(--font-heading)] text-xl font-semibold leading-tight">{ui.cta}</span>
             <span className="mt-4 text-3xl transition-transform group-hover:translate-x-2" aria-hidden="true">
               →
             </span>

@@ -1,9 +1,11 @@
-// Generates the résumé PDFs from the built site (dist/), one per language.
+// Generates the résumé PDFs from the built site (dist/), one per language × emphasis (8 files).
 //
 // The résumé is a React component rendered from the same content JSON as the site
 // (src/components/resume/Resume.tsx). It only shows up in print, so printing the
-// page with headless Chrome yields the résumé. The files land in dist/ next to the
-// site, and the "Download résumé" button links to them.
+// page with headless Chrome yields the résumé. Each run opens ?lang=xx&perfil=yy, so the page
+// filters the content the same way the site does (src/lib/focus.ts). The files land in dist/
+// next to the site, and the "Download résumé" button links to the one for the active language
+// and emphasis.
 //
 // Runs after `vite build`. Needs Google Chrome or Chromium: set CHROME_PATH, or it
 // tries the usual install locations. Without a browser it fails in CI and only warns locally.
@@ -22,6 +24,9 @@ const run = promisify(execFile);
 const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
 const PORT = 4179;
+
+// "all" first (no suffix), then the emphases, whose file suffix comes from focusProfiles in the JSON.
+const focuses = ["all", "data", "software", "lead"];
 
 const languages = [
   { code: "pt", content: "src/config/content.json" },
@@ -60,29 +65,32 @@ const profile = mkdtempSync(join(tmpdir(), "resume-chrome-"));
 
 try {
   for (const { code, content } of languages) {
-    const { resume } = JSON.parse(readFileSync(join(root, content), "utf8"));
-    const output = join(dist, `${resume.fileName}.pdf`);
+    const { resume, focusProfiles } = JSON.parse(readFileSync(join(root, content), "utf8"));
+    for (const focus of focuses) {
+      const fileName = focus === "all" ? resume.fileName : `${resume.fileName}_${focusProfiles[focus].resumeFileSuffix}`;
+      const output = join(dist, `${fileName}.pdf`);
 
-    await run(
-      chrome,
-      [
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--no-pdf-header-footer",
-        "--run-all-compositor-stages-before-draw",
-        "--virtual-time-budget=10000",
-        `--user-data-dir=${profile}`,
-        `--print-to-pdf=${output}`,
-        `${base}?lang=${code}`,
-      ],
-      { timeout: 90_000 },
-    );
+      await run(
+        chrome,
+        [
+          "--headless=new",
+          "--disable-gpu",
+          "--no-sandbox",
+          "--no-pdf-header-footer",
+          "--run-all-compositor-stages-before-draw",
+          "--virtual-time-budget=10000",
+          `--user-data-dir=${profile}`,
+          `--print-to-pdf=${output}`,
+          `${base}?lang=${code}&perfil=${focus}`,
+        ],
+        { timeout: 90_000 },
+      );
 
-    if (!existsSync(output) || statSync(output).size < 10_000) {
-      throw new Error(`[resume] ${output} was not generated correctly`);
+      if (!existsSync(output) || statSync(output).size < 10_000) {
+        throw new Error(`[resume] ${output} was not generated correctly`);
+      }
+      console.log(`[resume] ${code} · ${focus}: dist/${fileName}.pdf (${Math.round(statSync(output).size / 1024)} KB)`);
     }
-    console.log(`[resume] ${code}: dist/${resume.fileName}.pdf (${Math.round(statSync(output).size / 1024)} KB)`);
   }
 } finally {
   await server.close();

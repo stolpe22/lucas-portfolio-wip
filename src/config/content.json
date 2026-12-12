@@ -2,7 +2,7 @@
   "meta": {
     "lang": "pt-BR",
     "title": "Lucas Stolpe - Engenheiro de Dados & Analista de BI",
-    "description": "Portfólio de Lucas Henrique Stolpe, engenheiro de dados em Cuiabá: pipelines com Airflow e dbt, Power BI, automação e o DataHack Univag.",
+    "description": "Portfólio de Lucas Henrique Stolpe, engenheiro de dados e de software em Anápolis (GO): pipelines com Airflow e dbt, Power BI, sistemas web, automação e o DataHack Univag.",
     "favicon": "/favicon.svg"
   },
   "theme": {
@@ -47,9 +47,9 @@
     "wordmarkAlt": "Lucas Stolpe"
   },
   "hero": {
-    "eyebrow": "Cuiabá, Mato Grosso",
-    "role": "Engenheiro de Dados & Analista de BI",
-    "description": "Hoje sou Engenheiro de Dados no Grupo OTG, onde desenvolvo dashboards web, pipelines de dados e APIs para produtos de dados, e em paralelo presto consultoria em engenharia de dados para a OUD Tecnologia. Antes disso, coordenei uma equipe de desenvolvimento por dois anos e meio e construí muito dashboard em Power BI. Em 2026 fundei o DataHack Univag.",
+    "eyebrow": "Anápolis, Goiás",
+    "role": "Engenheiro de Dados & Software",
+    "description": "Hoje sou Engenheiro de Dados no Grupo OTG, construindo pipelines no Google Cloud, e presto consultoria em engenharia de dados para a OUD Tecnologia. Desenvolvo sistemas web e APIs desde 2021, de C#/.NET a React e TypeScript. Coordenei a equipe de desenvolvimento da WCOGEO por 2 anos e 5 meses e, em 2026, fundei o DataHack Univag.",
     "photo": "/lucas_stolpe_photo.png",
     "photoAlt": "Retrato de Lucas Stolpe",
     "ctas": [
@@ -73,7 +73,7 @@
   "tour": {
     "eyebrow": "Escolha por onde começar",
     "hints": {
-      "servicos": "{n} frentes, do dado à decisão",
+      "servicos": "{n} frentes de trabalho",
       "experiencia": "{n} de trajetória",
       "stack": "{n} ferramentas — mexa o mouse",
       "projetos": "{n} projetos e o GitHub",
@@ -81,6 +81,9 @@
       "formacao": "pós-graduado · PUC Minas",
       "marcos": "{n} marcos da carreira",
       "contato": "vamos conversar"
+    },
+    "hintsEmpty": {
+      "projetos": "repositórios no GitHub"
     }
   },
   "about": {
@@ -95,13 +98,18 @@
       {
         "compute": "experience",
         "label": "de experiência somada",
-        "help": "Soma de todos os períodos de trabalho, de menor aprendiz (2014) até hoje, sem contar os intervalos entre empregos. A faixa mostra cada período na linha do tempo."
+        "help": "Soma de todos os períodos de trabalho, de menor aprendiz (2014) até hoje, sem contar os intervalos entre empregos. A faixa mostra cada período na linha do tempo.",
+        "focus": [
+          "data",
+          "software"
+        ]
       },
       {
         "value": "16",
         "label": "anos de idade no meu primeiro trabalho com código",
         "note": "Menor aprendiz, mantendo um sistema interno em PHP (2014).",
-        "help": "Itamarati Norte, out/2014: auxiliar administrativo e programador como menor aprendiz."
+        "help": "Itamarati Norte, out/2014: auxiliar administrativo e programador como menor aprendiz.",
+        "focus": []
       },
       {
         "compute": "ladder",
@@ -112,12 +120,19 @@
           "Coordenador"
         ],
         "label": "de estagiário a coordenador na WCOGEO",
-        "help": "Do estágio em C# (fev/2021) à coordenação da equipe de projetos (out/2022). Calculado a partir das datas da linha do tempo."
+        "help": "Do estágio em C# (fev/2021) à coordenação da equipe de projetos (out/2022). Calculado a partir das datas da linha do tempo.",
+        "focus": [
+          "software",
+          "lead"
+        ]
       },
       {
         "compute": "leadership",
         "label": "coordenando equipe técnica",
-        "help": "Tempo como Coordenador de Desenvolvimento de Projetos na WCOGEO (out/2022 a fev/2025). A faixa destaca esse período na trajetória."
+        "help": "Tempo como Coordenador de Desenvolvimento de Projetos na WCOGEO (out/2022 a fev/2025). A faixa destaca esse período na trajetória.",
+        "focus": [
+          "lead"
+        ]
       },
       {
         "compute": "companies",
@@ -127,7 +142,10 @@
       {
         "compute": "parallel",
         "label": "frentes ao mesmo tempo hoje",
-        "help": "Engenheiro de Dados no Grupo OTG e, em paralelo, consultoria em engenharia de dados para a OUD Tecnologia."
+        "help": "Engenheiro de Dados no Grupo OTG e, em paralelo, consultoria em engenharia de dados para a OUD Tecnologia.",
+        "focus": [
+          "data"
+        ]
       }
     ]
   },
@@ -135,7 +153,7 @@
     "sectionHead": {
       "eyebrow": "Serviços",
       "heading": "O que eu entrego",
-      "subheading": "Quatro frentes, do dado bruto à decisão. No seu time ou como consultor, por demanda ou por projeto."
+      "subheading": "Do dado bruto à decisão, do sistema ao time. No seu time ou como consultor, por demanda ou por projeto."
     },
     "items": [
       {
@@ -152,6 +170,11 @@
           "SQL",
           "Python",
           "Power BI"
+        ],
+        "art": "dashboards",
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -170,6 +193,10 @@
           "Docker",
           "AWS",
           "GCP"
+        ],
+        "art": "pipelines",
+        "focus": [
+          "data"
         ]
       },
       {
@@ -185,6 +212,11 @@
           "AWS Lambda",
           "GCP Cloud Run",
           "PostgreSQL"
+        ],
+        "art": "apis",
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -201,6 +233,71 @@
           "OpenAI API",
           "RAG",
           "MCP"
+        ],
+        "art": "automation",
+        "focus": [
+          "data",
+          "software"
+        ]
+      },
+      {
+        "title": "Sistemas web sob medida",
+        "problem": "Processo rodando em planilha, sistema legado difícil de mexer, ou nenhuma ferramenta que encaixe no jeito da empresa.",
+        "deliver": [
+          "Sistemas web completos, do banco à interface",
+          "Back-end em C#/.NET ou Python, front-end em React e TypeScript",
+          "Deploy em containers Docker, versionamento e CI/CD"
+        ],
+        "tools": [
+          "React",
+          "TypeScript",
+          "C# (.NET)",
+          "Python",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "art": "webapp",
+        "focus": [
+          "software"
+        ]
+      },
+      {
+        "title": "Coordenação de projetos e times de tecnologia",
+        "problem": "Projeto de tecnologia que atrasa, time sem prioridade clara e negócio e TI falando línguas diferentes.",
+        "deliver": [
+          "Planejamento e acompanhamento de projetos com Scrum/Kanban",
+          "Ponte entre áreas de negócio e time técnico",
+          "Organização de times e eventos técnicos (fundador do DataHack Univag)"
+        ],
+        "tools": [
+          "Scrum",
+          "Kanban",
+          "ClickUp",
+          "Azure DevOps",
+          "BPMN",
+          "GitHub"
+        ],
+        "art": "teams",
+        "focus": [
+          "lead"
+        ]
+      },
+      {
+        "title": "Mapeamento e melhoria de processos",
+        "problem": "Ninguém sabe exatamente como o processo funciona, então não dá para automatizar nem medir.",
+        "deliver": [
+          "Desenho de processos de negócio em BPMN",
+          "Levantamento de requisitos com as áreas",
+          "Indicadores para acompanhar o processo"
+        ],
+        "tools": [
+          "BPMN",
+          "Power BI",
+          "n8n"
+        ],
+        "art": "process",
+        "focus": [
+          "lead"
         ]
       }
     ]
@@ -224,6 +321,9 @@
           "dbt",
           "Airflow",
           "Data Storytelling"
+        ],
+        "focus": [
+          "data"
         ]
       },
       {
@@ -235,6 +335,10 @@
           "Claude Code",
           "Agentes de IA com n8n",
           "OpenAI API"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -244,16 +348,24 @@
           "BigQuery",
           "SQL Server",
           "MySQL"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
         "category": "Cloud & Integração",
         "items": [
-          "GCP (Cloud Run Jobs, Cloud Run Services, BigQuery, Storage)",
+          "GCP (Cloud Run Jobs, Cloud Run Services, BigQuery, Pub/Sub, Storage)",
           "AWS (Lambda, S3)",
           "MinIO",
           "APIs REST",
           "Google Drive API"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -271,7 +383,11 @@
           "PM2",
           "Git",
           "GitHub",
-          "Bitbucket"
+          "Bitbucket",
+          "CI/CD"
+        ],
+        "focus": [
+          "software"
         ]
       },
       {
@@ -281,6 +397,10 @@
           "dbt docs",
           "Markdown",
           "Obsidian"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -290,7 +410,12 @@
           "TypeScript",
           "React",
           "Vue",
-          "C# (.NET)"
+          "C# (.NET)",
+          "Python (back-end, APIs REST, FastAPI)",
+          "Java"
+        ],
+        "focus": [
+          "software"
         ]
       },
       {
@@ -303,6 +428,19 @@
           "Organização de eventos técnicos",
           "Comunicação interdisciplinar",
           "Metodologias ágeis (Scrum/Kanban)"
+        ],
+        "focus": [
+          "lead"
+        ]
+      },
+      {
+        "category": "Gestão de tarefas e times",
+        "items": [
+          "ClickUp",
+          "Azure DevOps"
+        ],
+        "focus": [
+          "lead"
         ]
       }
     ]
@@ -322,12 +460,44 @@
         "end": null,
         "location": "Cuiabá, MT · Remoto",
         "bullets": [
-          "Desenvolvimento de dashboards web aplicando boas práticas da literatura de visualização (Tufte, Few) e usabilidade (Nielsen)",
-          "Proposta de dashboards web no lugar de ferramentas maiores, como o Microsoft Fabric, quando elas não são necessárias: mais liberdade de design e menos custo",
-          "Desenvolvimento de pipelines de dados robustas e integrações via APIs",
-          "Programação de APIs para entrega de produtos de dados",
-          "Automação de processos com Python e n8n",
-          "Colaboração com equipes multidisciplinares de dados, tecnologia e operações"
+          {
+            "text": "Desenvolvimento de pipelines de dados batch e streaming no Google Cloud, com ingestão em tempo real via Pub/Sub",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Modelagem, transformação e consulta de dados no BigQuery como data warehouse analítico",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Execução de jobs e serviços de dados no Cloud Run, com entrega de código via CI/CD",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Desenvolvimento de APIs REST para entrega de produtos de dados e integração entre sistemas",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Dashboards web em React e TypeScript com boas práticas de visualização (Tufte, Few), propostos no lugar de ferramentas como o Microsoft Fabric para reduzir custo de licença",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          "Automação de processos com Python e n8n"
+        ],
+        "highlight": [
+          "data",
+          "software"
         ]
       },
       {
@@ -338,11 +508,41 @@
         "location": "Cuiabá, MT",
         "bullets": [
           "Consultoria em engenharia de dados em paralelo ao Grupo OTG: contrato fixo de abril a outubro de 2026 e, desde então, como autônomo, por demanda e por projeto",
-          "Implantação de dbt e Airflow na infraestrutura de dados",
-          "Desenho de arquitetura de pipelines de dados para outros projetos",
-          "Levantamento de requisitos de dados com as áreas de negócio",
-          "Análise exploratória de dados",
-          "Desenvolvimento de dashboards em Power BI e dashboards web"
+          {
+            "text": "Implantação de dbt e Airflow na infraestrutura de dados",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Desenho de arquitetura de pipelines de dados para outros projetos",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Levantamento de requisitos de dados com as áreas de negócio",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Análise exploratória de dados",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Desenvolvimento de dashboards em Power BI e dashboards web",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -352,11 +552,35 @@
         "end": "2025-10",
         "location": "Anápolis, GO",
         "bullets": [
-          "Levantamento de requisitos e definição de KPIs e indicadores estratégicos com áreas de negócio",
+          {
+            "text": "Levantamento de requisitos e definição de KPIs e indicadores estratégicos com áreas de negócio",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
           "Criação de dashboards e relatórios interativos no Power BI",
-          "Análise de dados para apoio à tomada de decisão, identificando tendências, oportunidades e riscos",
-          "Garantia da consistência e qualidade das informações apresentadas",
-          "Colaboração com times de produto, tecnologia e demais áreas para soluções baseadas em dados"
+          {
+            "text": "Análise de dados para apoio à tomada de decisão, identificando tendências, oportunidades e riscos",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Garantia da consistência e qualidade das informações apresentadas",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Colaboração com times de produto, tecnologia e demais áreas para soluções baseadas em dados",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -367,11 +591,40 @@
         "location": "Cuiabá, MT",
         "bullets": [
           "Planejamento e desenvolvimento de dashboards para apoio à tomada de decisão",
-          "Manutenção e otimização de pipelines de dados",
-          "Análise e tratamento de dados em conjunto com a equipe de engenharia de dados",
-          "Implementação de Cloud Functions com AWS Lambda e Google Cloud Run Jobs",
-          "Apoio na criação e manutenção de modelos no dbt para transformação de dados",
-          "Coleta automatizada de dados via web scraping de fontes online"
+          {
+            "text": "Manutenção e otimização de pipelines de dados",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Análise e tratamento de dados em conjunto com a equipe de engenharia de dados",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Implementação de Cloud Functions com AWS Lambda e Google Cloud Run Jobs",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Apoio na criação e manutenção de modelos no dbt para transformação de dados",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Coleta automatizada de dados via web scraping de fontes online",
+            "focus": [
+              "data"
+            ]
+          }
+        ],
+        "highlight": [
+          "data"
         ]
       },
       {
@@ -385,14 +638,52 @@
           "roleChange": true
         },
         "bullets": [
-          "Coordenação de equipes em projetos de software e automação",
-          "Desenvolvimento de sistemas utilizando React, TypeScript, C# e Python",
-          "Criação de dashboards e relatórios estratégicos com Power BI",
-          "Uso de PM2, Docker e scripts Python para automação e infraestrutura",
-          "Gestão de dados espaciais com PostgreSQL + PostGIS",
-          "Desenho de processos utilizando BPMN e documentação técnica com GitHub"
+          {
+            "text": "Coordenação de equipes em projetos de software e automação",
+            "focus": [
+              "lead"
+            ]
+          },
+          {
+            "text": "Desenvolvimento de sistemas utilizando React, TypeScript, C# e Python",
+            "focus": [
+              "software",
+              "lead"
+            ]
+          },
+          {
+            "text": "Criação de dashboards e relatórios estratégicos com Power BI",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Uso de PM2, Docker e scripts Python para automação e infraestrutura",
+            "focus": [
+              "software",
+              "lead"
+            ]
+          },
+          {
+            "text": "Gestão de dados espaciais com PostgreSQL + PostGIS",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Desenho de processos utilizando BPMN e documentação técnica com GitHub",
+            "focus": [
+              "lead"
+            ]
+          }
         ],
-        "leadership": true
+        "leadership": true,
+        "highlight": [
+          "software",
+          "lead"
+        ]
       },
       {
         "role": "Desenvolvedor de Software",
@@ -406,10 +697,34 @@
         },
         "bullets": [
           "Desenvolvimento e manutenção de aplicações em C# (.NET Core)",
-          "Manutenção de softwares de cálculo de valor venal/IPTU e de coleta de dados",
-          "Construção de dashboards interativos com Power BI e SQL Server, com sincronização via Gateway do Power BI",
-          "Bancos de dados relacionais SQL Server e PostgreSQL",
-          "Colaboração com a equipe utilizando SourceTree e Git"
+          {
+            "text": "Manutenção de softwares de cálculo de valor venal/IPTU e de coleta de dados",
+            "focus": [
+              "software"
+            ]
+          },
+          {
+            "text": "Construção de dashboards interativos com Power BI e SQL Server, com sincronização via Gateway do Power BI",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Bancos de dados relacionais SQL Server e PostgreSQL",
+            "focus": [
+              "software"
+            ]
+          },
+          {
+            "text": "Colaboração com a equipe utilizando SourceTree e Git",
+            "focus": [
+              "software"
+            ]
+          }
+        ],
+        "highlight": [
+          "software"
         ]
       },
       {
@@ -423,7 +738,10 @@
         },
         "bullets": [
           "Criação de métodos avançados em C# e desenvolvimento de frontend",
-          "Apoio na manutenção de sistemas e uso de SQL Server"
+          {
+            "text": "Apoio na manutenção de sistemas e uso de SQL Server",
+            "focus": []
+          }
         ]
       },
       {
@@ -433,9 +751,15 @@
         "end": "2020-02",
         "location": "Cuiabá, MT",
         "bullets": [
-          "Suporte técnico e atendimento ao cliente em sistemas ERP",
+          {
+            "text": "Suporte técnico e atendimento ao cliente em sistemas ERP",
+            "focus": []
+          },
           "Automação de processos internos com redução de até 80% no tempo de execução",
-          "Desenvolvimento de soluções com HTML, CSS e JavaScript; banco de dados Firebird (IBExpert)"
+          {
+            "text": "Desenvolvimento de soluções com HTML, CSS e JavaScript; banco de dados Firebird (IBExpert)",
+            "focus": []
+          }
         ]
       },
       {
@@ -445,9 +769,15 @@
         "end": "2016-10",
         "location": "Cuiabá, MT",
         "bullets": [
-          "Manutenção de sistema interno de controle",
+          {
+            "text": "Manutenção de sistema interno de controle",
+            "focus": []
+          },
           "Desenvolvimento web com HTML, CSS, JS e PHP; migração de ambiente XAMPP para IIS",
-          "Banco de dados MySQL"
+          {
+            "text": "Banco de dados MySQL",
+            "focus": []
+          }
         ]
       }
     ]
@@ -509,6 +839,12 @@
         "kind": "education",
         "title": "Pós-graduação em Engenharia de Dados",
         "description": "Especialização concluída na PUC Minas."
+      },
+      {
+        "date": "2026-11",
+        "kind": "event",
+        "title": "Dataria selecionada pelo Hub Goiás",
+        "description": "A comunidade de dados que fundei foi uma das 20 escolhidas no chamamento público do Hub Goiás, do Governo de Goiás: 4º lugar entre as 9 comunidades em formação."
       }
     ]
   },
@@ -529,10 +865,33 @@
         "kind": "Voluntário",
         "bullets": [
           "Idealização e fundação, com Alessandra Paz e Germano Manente Netto, de um hackathon com ênfase em engenharia de dados, aprovado junto à coordenação e à direção da universidade",
-          "8 equipes construindo em um dia uma pipeline completa, da ingestão à visualização, sobre evasão no ensino superior em MT (desafio \"Rota do Diploma\", dados públicos do INEP e IBGE)",
-          "Definição dos critérios de avaliação: análise exploratória, arquitetura da pipeline, camadas analíticas, qualidade do código e uso estratégico das tecnologias",
-          "Desenvolvimento da plataforma do evento: sorteio de equipes balanceado por semestre e nota média, troca de equipes, acesso das bancas com fichas por rubrica e médias por fase, critério e avaliador, e ranking com pódio e \"modo revelação\"",
-          "Coordenação de mentores voluntários e bancas avaliadoras; ranking final disponível logo após os pitches"
+          {
+            "text": "8 equipes construindo em um dia uma pipeline completa, da ingestão à visualização, sobre evasão no ensino superior em MT (desafio \"Rota do Diploma\", dados públicos do INEP e IBGE)",
+            "focus": [
+              "data"
+            ]
+          },
+          {
+            "text": "Definição dos critérios de avaliação: análise exploratória, arquitetura da pipeline, camadas analíticas, qualidade do código e uso estratégico das tecnologias",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          },
+          {
+            "text": "Desenvolvimento do sistema que gerenciou o evento: área dos participantes com equipe, materiais e entregas, sorteio balanceado e troca de equipes, login de avaliadores com papéis e RLS, fichas por rubrica e ranking com pódio em tempo real",
+            "focus": [
+              "data",
+              "software"
+            ]
+          },
+          {
+            "text": "Coordenação da banca e dos mentores voluntários: escrevi as fichas de avaliação, instruí cada avaliador sobre o que e como avaliar e também avaliei; ranking final disponível logo após os pitches",
+            "focus": [
+              "data",
+              "lead"
+            ]
+          }
         ],
         "facts": [
           {
@@ -643,6 +1002,107 @@
     },
     "items": [
       {
+        "name": "Dataria",
+        "subtitle": "Comunidade de dados selecionada pelo Governo de Goiás via Hub Goiás",
+        "description": "Comunidade aberta de dados em Goiás que fundei e lidero com Fabiana D'Agostino, com encontros mensais, oficinas práticas e uma plataforma própria que desenvolvi, com servidor MCP. Uma das 20 comunidades selecionadas no chamamento público do Hub Goiás: 4º lugar entre as 9 em formação.",
+        "focusText": {
+          "data": "Comunidade aberta de dados em Goiás que fundei: engenharia de dados, BI, ciência de dados e IA, com encontros mensais e oficinas práticas, como montar um pipeline ou um RAG do zero. Uma das 20 comunidades selecionadas pelo Hub Goiás, do Governo de Goiás.",
+          "software": "Fiz a landing page da comunidade, com a agenda dos encontros, o código de conduta e a entrada para participar. A Dataria, que fundei, foi uma das 20 comunidades selecionadas pelo Hub Goiás, do Governo de Goiás.",
+          "lead": "Fundei a comunidade, escrevi a candidatura ao chamamento público do Hub Goiás e a lidero com Fabiana D'Agostino. Fomos uma das 20 comunidades selecionadas no estado, 4º lugar entre as 9 em formação (nota 25,33), aprovadas ainda na fase de proposta."
+        },
+        "visibility": "public",
+        "tech": [],
+        "matchKeywords": [
+          "dataria"
+        ],
+        "focus": [
+          "data",
+          "software",
+          "lead"
+        ],
+        "links": [
+          {
+            "label": "dataria.club",
+            "href": "https://dataria.club/"
+          },
+          {
+            "label": "Resultado oficial",
+            "href": "https://hubgoias.org/wp-content/uploads/2026/11/27.11.Chamamento-Comunidades-Resultado-Final.docx.pdf"
+          }
+        ]
+      },
+      {
+        "name": "Plataforma da comunidade Dataria",
+        "subtitle": "O site da comunidade, no ar em comunidade.dataria.club",
+        "description": "Perfis com visibilidade por campo, rede de membros com busca, cruzamento entre quem quer aprender e quem sabe ensinar, encontros com presença e agenda, pedidos de ajuda, mural de vagas e conquistas. Três papéis (membro, organização e coordenação) conferidos no servidor, e um servidor MCP que permite fazer tudo isso por um assistente de IA, do cadastro às postagens, com as mesmas permissões.",
+        "focusText": {
+          "software": "React instalável como aplicativo, API em Python (FastAPI), PostgreSQL e Docker, com testes automáticos, publicação automática e backup diário. Permissões por papel conferidas no servidor e um servidor MCP: tudo o que o site faz, do cadastro à gestão de postagens, também pode ser feito por um assistente de IA, seguindo os mesmos papéis.",
+          "data": "Painel da coordenação com números, mapa de Goiás por município e gráficos das respostas de entrada, com filtros que valem também para a planilha exportada. O cruzamento entre quem quer aprender e quem sabe ensinar entende apelidos e erros de digitação. Tudo também acessível por um servidor MCP, respeitando os papéis."
+        },
+        "visibility": "public",
+        "tech": [
+          "React",
+          "Python (FastAPI)",
+          "PostgreSQL",
+          "Docker",
+          "Servidor MCP"
+        ],
+        "matchKeywords": [
+          "dataria-comunidade"
+        ],
+        "focus": [
+          "software",
+          "data"
+        ],
+        "resume": [
+          "software",
+          "data"
+        ],
+        "links": [
+          {
+            "label": "comunidade.dataria.club",
+            "href": "https://comunidade.dataria.club/"
+          }
+        ]
+      },
+      {
+        "name": "DataHack Univag",
+        "subtitle": "O hackathon de dados que fundei e coordenei",
+        "description": "Coordenei o evento do início ao fim, da aprovação com a coordenação e a direção da universidade ao resultado final. Escrevi as fichas de avaliação, instruí a banca e os mentores sobre o que e como avaliar em cada etapa, coordenei os times de avaliação e também avaliei. Foram 41 participantes em 8 equipes e 13 pessoas na banca e na organização, e o resultado saiu logo após o último pitch.",
+        "visibility": "public",
+        "tech": [],
+        "matchKeywords": [
+          "datahack-evento"
+        ],
+        "focus": [
+          "lead"
+        ],
+        "resume": false,
+        "links": [
+          {
+            "label": "Mural do evento",
+            "href": "https://datahack.com.br/mural"
+          }
+        ]
+      },
+      {
+        "name": "Plataforma do DataHack Univag",
+        "subtitle": "O sistema que gerenciou o hackathon do início ao fim",
+        "description": "O sistema que gerenciou o DataHack: os participantes viam a própria equipe e os materiais e postavam as entregas; os avaliadores tinham login por papel, com RLS, e avaliavam em tempo real. O ranking e o pódio saíram logo após o último pitch.",
+        "focusText": {
+          "software": "Área dos participantes com equipe, escolha de líder, troca de equipe e envio dos links de entrega e do repositório no GitHub. Login dos avaliadores com acesso por papel e RLS, avaliação por etapa e por pitch, e ranking com pódio calculados em tempo real."
+        },
+        "visibility": "private",
+        "tech": [],
+        "matchKeywords": [
+          "datahack"
+        ],
+        "focus": [
+          "software"
+        ],
+        "resume": false
+      },
+      {
         "name": "Pipeline de Dados Imobiliários",
         "subtitle": "Coleta, modelagem e analytics",
         "description": "Coleta, limpeza, modelagem (SCD2), orquestração e documentação de dados do Zap Imóveis. O scraping é assíncrono com Playwright, os dados vão para o PostgreSQL e o histórico é mantido com modelos incrementais no dbt, orquestrados pelo Airflow.",
@@ -661,6 +1121,9 @@
           "real-estate",
           "realestate",
           "scd2"
+        ],
+        "focus": [
+          "data"
         ]
       },
       {
@@ -676,6 +1139,10 @@
           "powerbi",
           "power-bi",
           "autodoc"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       },
       {
@@ -696,6 +1163,10 @@
           "whatsapp",
           "glpi",
           "agente"
+        ],
+        "focus": [
+          "data",
+          "software"
         ]
       }
     ]
@@ -813,10 +1284,10 @@
   "contact": {
     "eyebrow": "Contato",
     "heading": "Tem um desafio com dados? Vamos conversar.",
-    "message": "Estou aberto a oportunidades em engenharia de dados e a projetos de consultoria, por demanda ou por projeto. O jeito mais rápido de falar comigo é por e-mail ou WhatsApp.",
+    "message": "Estou aberto a vagas remotas e presenciais em engenharia de dados e de software, e a projetos de consultoria, por demanda ou por projeto. O jeito mais rápido de falar comigo é por e-mail ou WhatsApp.",
     "email": "stolpe02@gmail.com",
     "phone": "(65) 99248-6638",
-    "location": "Cuiabá, MT",
+    "location": "Anápolis, GO",
     "whatsapp": "https://wa.me/5565992486638",
     "linkedin": "https://www.linkedin.com/in/lucas-henrique-s-a498b3a1/",
     "github": "https://github.com/stolpe22"
@@ -825,7 +1296,6 @@
     "fileName": "Lucas_Henrique_Stolpe_Curriculo",
     "fullName": "Lucas Henrique Stolpe",
     "headline": "Engenheiro de Dados & Analista de BI",
-    "birthDate": "Data de nascimento: 22/02/1998",
     "summary": "Engenheiro de Dados e Analista de BI, pós-graduado em Engenharia de Dados (PUC Minas), que une profundidade técnica à experiência em gestão: mais de 2 anos coordenando equipes e projetos de tecnologia, somados à expertise em arquitetura de pipelines ETL/ELT, modelagem de dados, automação e governança da informação. Fundador do DataHack Univag, hackathon de engenharia de dados. Especialista em transformar dados brutos em insights estratégicos, atuando de ponta a ponta, da extração à visualização, com Power BI, dbt, Airflow, Python, SQL, Docker, n8n, Streamlit e integrações cloud (AWS, GCP). Uso eficiente de IA no desenvolvimento, com RAG, servidores MCP e Spec-Driven Development."
   },
   "footer": {
@@ -1009,6 +1479,73 @@
       "stackHint": "algumas das minhas habilidades…",
       "stackMouse": "(passe o mouse)",
       "stackTouch": "(arraste o dedo)"
+    },
+    "focus": {
+      "title": "Me conheça como",
+      "all": "Tudo",
+      "allShort": "Tudo",
+      "empty": "Nada desta seção nesta ênfase.",
+      "showAll": "Ver tudo"
+    },
+    "search": {
+      "trigger": "Buscar",
+      "label": "Buscar no portfólio",
+      "placeholder": "Busque uma tecnologia: Python, dbt, React…",
+      "yes": "Sim, trabalho com {q}.",
+      "mentioned": "“{q}” aparece no meu histórico.",
+      "count": "{n} resultados",
+      "countOne": "1 resultado",
+      "no": "Não encontrei “{q}” no meu histórico.",
+      "noAction": "Falar comigo",
+      "suggestionsTitle": "Experimente",
+      "suggestions": [
+        "Python",
+        "dbt",
+        "BigQuery",
+        "React",
+        "C#",
+        "Power BI",
+        "Scrum"
+      ],
+      "close": "Fechar",
+      "hint": "↑↓ navegar · Enter abrir · Esc fechar",
+      "sections": {
+        "skills": "Ferramentas",
+        "experience": "Experiência",
+        "services": "Serviços",
+        "projects": "Projetos",
+        "initiatives": "DataHack"
+      },
+      "fuzzy": "Mostrando resultados para “{q}”."
+    }
+  },
+  "focusProfiles": {
+    "data": {
+      "label": "Engenharia de Dados",
+      "short": "Dados",
+      "heroRole": "Engenheiro de Dados",
+      "heroDescription": "Engenheiro de Dados no Grupo OTG, construindo pipelines batch e streaming no Google Cloud com BigQuery, Pub/Sub, Airflow e dbt. Em paralelo, implanto infraestrutura de dados como consultor. Pós-graduado em Engenharia de Dados pela PUC Minas e fundador do DataHack Univag.",
+      "resumeHeadline": "Engenheiro de Dados · GCP · Airflow · dbt · Python",
+      "resumeSummary": "Engenheiro de Dados pós-graduado em Engenharia de Dados (PUC Minas), com mais de 5 anos trabalhando com dados e sistemas. Desenvolve pipelines batch e streaming no Google Cloud, com BigQuery, Pub/Sub, Cloud Run, Airflow, dbt, Python e SQL, entregando código com CI/CD e Docker. Implantou dbt e Airflow do zero em consultoria e coordenou por mais de 2 anos uma equipe de desenvolvimento. Usa IA aplicada a produtos de dados (agentes, RAG, servidores MCP). Fundador do DataHack Univag.",
+      "resumeFileSuffix": "Dados"
+    },
+    "software": {
+      "label": "Engenharia de Software",
+      "short": "Software",
+      "heroRole": "Engenheiro de Software",
+      "heroDescription": "Desenvolvo sistemas web e APIs desde 2021: comecei em C#/.NET, passei por React e TypeScript e hoje entrego APIs e dashboards web para produtos de dados no Grupo OTG. Também construí a plataforma do DataHack Univag, com sorteio de equipes, avaliação por rubrica e ranking em tempo real.",
+      "resumeHeadline": "Engenheiro de Software · React · TypeScript · C#/.NET · Python",
+      "resumeSummary": "Engenheiro de Software com mais de 5 anos desenvolvendo sistemas, de aplicações em C#/.NET a front-ends em React e TypeScript, APIs REST em Python e serviços em containers Docker com CI/CD. Coordenou por mais de 2 anos a equipe de desenvolvimento da WCOGEO e hoje desenvolve APIs e dashboards web para produtos de dados no Grupo OTG. Construiu a plataforma do DataHack Univag. Pós-graduado em Engenharia de Dados (PUC Minas), o que traz domínio de bancos de dados, modelagem e integrações.",
+      "resumeFileSuffix": "Software"
+    },
+    "lead": {
+      "label": "Coordenação",
+      "short": "Coordenação",
+      "heroRole": "Coordenador de Projetos de Tecnologia",
+      "heroDescription": "Entrei na WCOGEO como estagiário de C# e em menos de dois anos estava coordenando a equipe de desenvolvimento, função que exerci por 2 anos e 5 meses. Faço a ponte entre negócio e tecnologia: levantamento de requisitos, processos em BPMN, priorização e entrega. Em 2026 fundei e coordenei do início ao fim o DataHack Univag, com 41 participantes e 13 pessoas na banca e na organização. Escrevi as fichas de avaliação, instruí e coordenei a banca e os mentores e também avaliei.",
+      "resumeHeadline": "Coordenador de Projetos de Tecnologia · Dados e Software",
+      "resumeSummary": "Coordenador de projetos de tecnologia com base técnica forte: coordenou por 2 anos e 5 meses a equipe de desenvolvimento da WCOGEO, onde chegou partindo de estagiário em menos de dois anos. Faz a ponte entre negócio e time técnico, com levantamento de requisitos, desenho de processos em BPMN e metodologias ágeis (Scrum/Kanban). Fundou e coordenou do início ao fim o DataHack Univag, da aprovação na universidade à coordenação da banca avaliadora, e fundou a Dataria, comunidade de dados selecionada pelo Hub Goiás. Hoje atua como Engenheiro de Dados, o que mantém a visão técnica atualizada em cloud, dados e IA.",
+      "resumeFileSuffix": "Coordenacao"
     }
   }
 }

@@ -4,7 +4,6 @@ import { useTheme } from "./hooks/useTheme";
 import { useGithubRepos } from "./hooks/useGithubRepos";
 import { useLanguage } from "./hooks/useLanguage";
 import { useTypedKeyword } from "./hooks/useTypedKeyword";
-import { usePointerLight } from "./hooks/usePointerLight";
 import { useScrollProgress } from "./hooks/useFx";
 import { Nav } from "./components/nav/Nav";
 import { Hero } from "./components/hero/Hero";
@@ -23,18 +22,52 @@ import { Milestones } from "./components/milestones/Milestones";
 import { Services } from "./components/services/Services";
 import { SmoothScroller } from "./components/fx/SmoothScroller";
 import { StackRoom } from "./components/stack/StackRoom";
-import { TECHS } from "./components/stack/techs";
 import { TourMenu } from "./components/tour/TourMenu";
 import { RoomFrame } from "./components/tour/RoomFrame";
 import { useTourRouter } from "./hooks/useTourRouter";
+import { useFocus } from "./hooks/useFocus";
+import { FOCUS_IDS, filterByFocus, shows } from "./lib/focus";
+import { buildSearchIndex, type SearchEntry } from "./lib/search";
+import { SearchPalette } from "./components/search/SearchPalette";
+import { FocusEmpty, FocusSwitch, type FocusOption } from "./components/shared/FocusSwitch";
+import { TECHS, techsFor } from "./components/stack/techs";
+import { MOTION_OK, ScrollTrigger } from "./lib/gsap";
 import { compactDuration, workedMonths } from "./lib/format";
 
 const CURTAIN_STRIPS = [0, 1, 2, 3, 4, 5];
 
 function App() {
   const { language, setLanguage, toggleLanguage } = useLanguage();
-  const content = localizedContent[language];
-  const { toggleTheme } = useTheme(content.theme.default);
+  const raw = localizedContent[language];
+  // Emphasis ("Me conheça como"): the content is filtered once here and passed down as before.
+  const { focus, setFocus } = useFocus();
+  const content = useMemo(() => filterByFocus(raw, focus), [raw, focus]);
+  const focusOptions = useMemo<FocusOption[]>(
+    () => [
+      { id: "all", label: raw.ui.focus.all, short: raw.ui.focus.allShort },
+      ...FOCUS_IDS.map((id) => ({ id, label: raw.focusProfiles[id].label, short: raw.focusProfiles[id].short })),
+    ],
+    [raw],
+  );
+  const techs = useMemo(() => techsFor(focus), [focus]);
+  const showAll = useCallback(() => setFocus("all"), [setFocus]);
+
+  // Changing emphasis: a short fade on the page (none with reduced motion), then re-measure the
+  // pinned/scroll-driven sections, since cards and lists changed size.
+  const mainRef = useRef<HTMLElement | null>(null);
+  const firstFocusRef = useRef(true);
+  useEffect(() => {
+    if (firstFocusRef.current) {
+      firstFocusRef.current = false;
+      return;
+    }
+    if (window.matchMedia(MOTION_OK).matches) {
+      mainRef.current?.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
+    }
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [focus]);
+  const { theme, toggleTheme } = useTheme(content.theme.default);
   const { repos, status, syncedAt } = useGithubRepos(
     content.github.username,
     content.github.perPage,
@@ -43,7 +76,25 @@ function App() {
   const [showEasterEgg, setShowEasterEgg] = useState(false);
 
   useTypedKeyword(content.ui.easterEgg.keyword, () => setShowEasterEgg(true));
-  usePointerLight();
+
+  // ---- Search (Ctrl/⌘+K or "/"): runs over the full content, whatever the emphasis.
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchIndex = useMemo(() => buildSearchIndex(raw, TECHS.map((t) => t.name)), [raw]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const el = event.target as HTMLElement | null;
+      const typing = !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen((open) => !open);
+      } else if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const progressRef = useScrollProgress<HTMLDivElement>();
 
   useEffect(() => {
@@ -147,20 +198,24 @@ function App() {
   const hintN: Record<string, string | number> = {
     servicos: content.services.items.length,
     experiencia: compactDuration(workedMonths(content.experience.items), content.meta.lang),
-    stack: TECHS.length,
+    stack: techs.length,
     projetos: content.projects.items.length,
     marcos: content.milestones.items.length,
   };
   const tourItems = screens.map((s) => ({
     id: s.id,
     label: s.label,
-    hint: (content.tour.hints[s.id] ?? "").replace("{n}", String(hintN[s.id] ?? "")),
+    hint:
+      hintN[s.id] === 0 && content.tour.hintsEmpty?.[s.id]
+        ? content.tour.hintsEmpty[s.id]
+        : (content.tour.hints[s.id] ?? "").replace("{n}", String(hintN[s.id] ?? "")),
   }));
+  const focusEmpty = <FocusEmpty text={content.ui.focus.empty} action={content.ui.focus.showAll} onShowAll={showAll} />;
 
   const renderScreen = (id: string) => {
     switch (id) {
       case "servicos":
-        return <Services services={content.services} ui={content.ui.services} />;
+        return content.services.items.length ? <Services services={content.services} ui={content.ui.services} /> : focusEmpty;
       case "experiencia":
         return (
           <>
@@ -169,16 +224,16 @@ function App() {
           </>
         );
       case "stack":
-        return <StackRoom skills={content.skills} ui={content.ui.tour} />;
+        return <StackRoom skills={content.skills} ui={content.ui.tour} techs={techs} />;
       case "projetos":
         return (
           <>
-            <Projects projects={content.projects} repos={repos} ui={content.ui.projects} />
+            {content.projects.items.length ? <Projects projects={content.projects} repos={repos} ui={content.ui.projects} /> : focusEmpty}
             <GithubRepos github={content.github} repos={repos} status={status} syncedAt={syncedAt} ui={content.ui.github} dates={content.ui.dates} locale={content.meta.lang} />
           </>
         );
       case "iniciativas":
-        return <Initiatives initiatives={content.initiatives} dates={content.ui.dates} />;
+        return <Initiatives initiatives={content.initiatives} />;
       case "formacao":
         return <Education education={content.education} ui={content.ui.education} />;
       case "contato":
@@ -187,6 +242,17 @@ function App() {
         return null;
     }
   };
+  // A result outside the active emphasis would land on a screen that hides it: widen to "all" first.
+  const goFromSearch = (screen: string, tags?: SearchEntry["focus"]) => {
+    setSearchOpen(false);
+    if (!shows(focus, tags)) setFocus("all");
+    if (milestonesOpen) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      setMilestonesOpen(false);
+    }
+    if (screen !== view) navigate(screen);
+  };
+
   const viewIndex = view ? screens.findIndex((s) => s.id === view) : -1;
   const nextScreen = viewIndex >= 0 && viewIndex < screens.length - 1 ? screens[viewIndex + 1] : null;
 
@@ -195,7 +261,6 @@ function App() {
       <div className="print:hidden">
         {/* Must come first: creates the smoother before the sections' ScrollTriggers. */}
         <SmoothScroller />
-        <div className="page-glow" aria-hidden="true"></div>
         <div ref={progressRef} className="fixed inset-x-0 top-0 z-[120] h-[2px] origin-left scale-x-0 bg-accent" aria-hidden="true"></div>
         {showEasterEgg ? (
           <EasterEggModal content={content.ui.easterEgg} onClose={() => setShowEasterEgg(false)} />
@@ -203,6 +268,7 @@ function App() {
         <Nav
           navItems={content.nav}
           brandLabel={content.brand.label}
+          theme={theme}
           onToggleTheme={toggleTheme}
           language={language}
           onChangeLanguage={setLanguage}
@@ -210,15 +276,31 @@ function App() {
           onDownloadResume={downloadResume}
           activeHref={view ? `#${view}` : ""}
           ui={content.ui.nav}
+          focus={focus}
+          focusTitle={content.ui.focus.title}
+          focusOptions={focusOptions}
+          onSelectFocus={setFocus}
+          searchLabel={content.ui.search.trigger}
+          onOpenSearch={() => setSearchOpen(true)}
         />
+        {searchOpen ? (
+          <SearchPalette
+            index={searchIndex}
+            ui={content.ui.search}
+            onPick={(entry) => goFromSearch(entry.screen, entry.focus)}
+            onContact={() => goFromSearch("contato")}
+            onClose={() => setSearchOpen(false)}
+          />
+        ) : null}
         {/* Fixed UI lives outside the smoothed content. */}
         <DiceNavigator navItems={content.nav} ui={content.ui.dice} onNavigate={navigate} />
         <div id="smooth-wrapper">
           <div id="smooth-content">
-        <main>
+        <main ref={mainRef}>
           {view === null ? (
             <>
               <Hero
+                focusSwitch={<FocusSwitch title={content.ui.focus.title} options={focusOptions} focus={focus} onSelect={setFocus} />}
                 hero={content.hero}
                 wordmarkAlt={content.brand.wordmarkAlt}
                 currentJobs={currentJobs}
@@ -264,10 +346,10 @@ function App() {
           ))}
         </div>
         <div className="relative flex h-full flex-col items-center justify-center px-4 text-center">
-          <span ref={indexRef} className="mb-5 [font-family:var(--font-mono)] text-[.8rem] tracking-[0.2em] text-[#f5f2eb]/60"></span>
+          <span ref={indexRef} className="mb-6 [font-family:var(--font-mono)] text-sm tracking-[0.2em] text-[#f5f2eb]/60"></span>
           <span
             ref={labelRef}
-            className="block [font-family:var(--font-display)] text-[clamp(3rem,11vw,9.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-[#f5f2eb]"
+            className="block [font-family:var(--font-display)] text-mega font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-[#f5f2eb]"
           ></span>
           <span data-bar className="mt-6 block h-[5px] w-[min(240px,40vw)] bg-accent-bright" />
         </div>
@@ -285,7 +367,7 @@ function App() {
       ) : null}
 
       <div className="hidden print:block" aria-hidden="true">
-        <Resume content={content} />
+        <Resume content={content} focus={focus} />
       </div>
     </>
   );

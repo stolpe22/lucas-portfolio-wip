@@ -7,7 +7,33 @@ export interface SectionHeadConfig {
 /** "YYYY-MM" */
 export type YearMonth = string;
 
-export interface ExperienceItem {
+/**
+ * Emphasis the visitor picks ("Me conheça como"). "all" shows everything, exactly as before.
+ * An item with `focus` shows in "all" and in the listed emphases; an item without it shows always.
+ */
+export type FocusId = "data" | "software" | "lead";
+export type Focus = "all" | FocusId;
+
+/** A bullet in the JSON: plain text (always shown) or text limited to some emphases. */
+export type Bullet = string | { text: string; focus?: FocusId[] };
+
+/** Texts that replace the defaults while an emphasis is active. */
+export interface FocusProfile {
+  /** Full label (hero selector) and short label (nav). */
+  label: string;
+  short: string;
+  heroRole: string;
+  heroDescription: string;
+  resumeHeadline: string;
+  resumeSummary: string;
+  /** Appended to resume.fileName: "Lucas_..._Curriculo" + "_" + suffix. */
+  resumeFileSuffix: string;
+}
+
+export type ServiceArtKind = "dashboards" | "pipelines" | "apis" | "automation" | "webapp" | "teams" | "process";
+
+/** `B` is the bullet type: `Bullet` in the raw JSON, plain strings once filtered (see lib/focus.ts). */
+export interface ExperienceItem<B = string> {
   role: string;
   company: string;
   start: YearMonth;
@@ -21,7 +47,9 @@ export interface ExperienceItem {
     roleChange?: boolean;
     sectorChange?: boolean;
   };
-  bullets: string[];
+  bullets: B[];
+  /** Emphases where this job is among the most relevant (listed first on that résumé). */
+  highlight?: FocusId[];
 }
 
 export type MilestoneKind = "job" | "promotion" | "shift" | "education" | "event";
@@ -34,7 +62,7 @@ export interface Milestone {
   kind: MilestoneKind;
 }
 
-export interface InitiativeItem {
+export interface InitiativeItem<B = string> {
   role: string;
   name: string;
   org: string;
@@ -42,7 +70,7 @@ export interface InitiativeItem {
   end: YearMonth;
   location: string;
   kind: string;
-  bullets: string[];
+  bullets: B[];
   facts: Array<{ value: string; label: string }>;
 }
 
@@ -80,7 +108,7 @@ export interface HeroCta {
   style: "primary" | "ghost";
 }
 
-export interface SiteContent {
+export interface SiteContent<B = string> {
   meta: {
     lang: string;
     title: string;
@@ -124,12 +152,15 @@ export interface SiteContent {
       label: string;
       /** What the number means and how it is counted (shown behind a "?"). */
       help: string;
+      focus?: FocusId[];
     }>;
   };
   /** Home menu: one entry per screen (ids match the nav hrefs); "{n}" in a hint is filled from the data. */
   tour: {
     eyebrow: string;
     hints: Record<string, string>;
+    /** Used instead of the hint when its "{n}" would be 0 under the active emphasis. */
+    hintsEmpty?: Record<string, string>;
   };
   services: {
     sectionHead: SectionHeadConfig;
@@ -138,6 +169,8 @@ export interface SiteContent {
       problem: string;
       deliver: string[];
       tools: string[];
+      art: ServiceArtKind;
+      focus?: FocusId[];
     }>;
   };
   skills: {
@@ -145,12 +178,13 @@ export interface SiteContent {
     groups: Array<{
       category: string;
       items: string[];
+      focus?: FocusId[];
     }>;
   };
   experience: {
     sectionHead: SectionHeadConfig;
     previewCount: number;
-    items: ExperienceItem[];
+    items: ExperienceItem<B>[];
   };
   /** Full-screen "career milestones" view, opened from the hero and the experience section. */
   milestones: {
@@ -160,7 +194,7 @@ export interface SiteContent {
   };
   initiatives: {
     sectionHead: SectionHeadConfig;
-    items: InitiativeItem[];
+    items: InitiativeItem<B>[];
     showcase?: InitiativeShowcase;
   };
   projects: {
@@ -169,9 +203,19 @@ export interface SiteContent {
       name: string;
       subtitle: string;
       description: string;
+      /**
+       * In which résumés it appears: omitted = every one; false = site only (e.g. already covered by an
+       * initiative); a list = only the résumés of those emphases (not in the "all" one).
+       */
+      resume?: false | FocusId[];
+      /** Shorter description per emphasis; "all" uses description. */
+      focusText?: Partial<Record<FocusId, string>>;
+      /** External links (site, official result). When present they replace the public/private repo label. */
+      links?: Array<{ label: string; href: string }>;
       visibility: "public" | "private";
       tech: string[];
       matchKeywords: string[];
+      focus?: FocusId[];
     }>;
   };
   github: {
@@ -217,15 +261,34 @@ export interface SiteContent {
     fileName: string;
     fullName: string;
     headline: string;
-    birthDate?: string;
     summary: string;
   };
+  focusProfiles: Record<FocusId, FocusProfile>;
   footer: {
     copyrightHolder: string;
     brandText: string;
     brandLogo?: string;
   };
   ui: {
+    search: {
+      trigger: string;
+      label: string;
+      placeholder: string;
+      /** "{q}" = what was typed (or the tool's own spelling). */
+      yes: string;
+      mentioned: string;
+      count: string;
+      countOne: string;
+      no: string;
+      noAction: string;
+      suggestionsTitle: string;
+      suggestions: string[];
+      close: string;
+      hint: string;
+      /** Shown when nothing matched as typed and the closest tool name was used instead. */
+      fuzzy: string;
+      sections: Record<"skills" | "experience" | "services" | "projects" | "initiatives", string>;
+    };
     dates: {
       months: string[];
       present: string;
@@ -261,6 +324,15 @@ export interface SiteContent {
     };
     help: {
       label: string;
+    };
+    focus: {
+      /** "Me conheça como" */
+      title: string;
+      all: string;
+      allShort: string;
+      /** Shown when a screen has nothing for the active emphasis, plus the button back to "all". */
+      empty: string;
+      showAll: string;
     };
     tour: {
       home: string;
@@ -371,3 +443,6 @@ export interface SiteContent {
     };
   };
 }
+
+/** The content exactly as written in the JSON (bullets may carry `focus`). */
+export type RawSiteContent = SiteContent<Bullet>;

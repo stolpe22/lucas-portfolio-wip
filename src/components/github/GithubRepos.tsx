@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import type { SiteContent } from "../../types/content";
 import type { GithubRepo } from "../../types/github";
-import { useReveal } from "../../hooks/useReveal";
 import { useMoreBelow } from "../../hooks/useMoreBelow";
 import { Section } from "../shared/SectionHead";
 import { SearchIcon } from "../shared/icons";
@@ -28,7 +27,7 @@ function monthYear(iso: string, dates: SiteContent["ui"]["dates"]) {
 
 function Chip({ label, onRemove, removeLabel }: { label: string; onRemove: () => void; removeLabel: string }) {
   return (
-    <span className="inline-flex items-center gap-1 border border-text-main bg-surface py-0.5 pl-2.5 pr-1 text-[.8rem] text-text-main">
+    <span className="inline-flex items-center gap-1 rounded-full border border-border-strong bg-surface py-1 pl-3 pr-1 text-sm text-text-main">
       {label}
       <button
         type="button"
@@ -46,7 +45,6 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
   const [search, setSearch] = useState("");
   const [language, setLanguage] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("updated");
-  const controlsRef = useReveal<HTMLDivElement>(1);
 
   const langLabel = (key: string) => (key === NO_LANGUAGE ? ui.noLanguage : key);
 
@@ -100,10 +98,10 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
 
   return (
     <Section id="repos" config={github.sectionHead}>
-      <div className="reveal" ref={controlsRef}>
+      <div>
         {/* Controls */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="flex min-h-11 flex-1 items-center gap-2 border-[1.5px] border-text-main bg-surface px-3 shadow-[3px_3px_0_var(--text)] focus-within:shadow-[5px_5px_0_var(--accent)]">
+          <label className="flex min-h-11 flex-1 items-center gap-2 rounded-full border border-border-strong bg-surface px-4 focus-within:border-accent">
             <SearchIcon />
             <input
               type="search"
@@ -112,11 +110,11 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
               onChange={(event) => setSearch(event.target.value)}
               onKeyDown={(event) => event.key === "Escape" && setSearch("")}
               aria-label={ui.searchPlaceholder}
-              className="w-full border-none bg-transparent py-2 text-base text-text-main outline-none placeholder:text-text-faint sm:text-[.92rem]"
+              className="w-full border-none bg-transparent py-2 text-base text-text-main outline-none placeholder:text-text-faint sm:text-sm"
             />
           </label>
           <select
-            className="min-h-11 border-[1.5px] border-text-main bg-surface px-3 text-[.9rem] shadow-[3px_3px_0_var(--text)]"
+            className="min-h-11 rounded-full border border-border-strong bg-surface px-4 text-sm focus:border-accent"
             value={sort}
             onChange={(event) => setSort(event.target.value as SortKey)}
             aria-label={ui.sortLabel}
@@ -139,14 +137,14 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
                   aria-pressed={active}
                   disabled={count === 0 && !active}
                   onClick={() => setLanguage(active ? null : key)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 border px-3 text-[.8rem] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                  className={`inline-flex min-h-9 items-center gap-2 border px-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                     active
                       ? "border-text-main bg-text-main text-bg"
                       : "border-text-main/40 bg-surface text-text-muted hover:border-text-main hover:text-text-main"
                   }`}
                 >
                   {langLabel(key)}
-                  <span className={`[font-family:var(--font-mono)] text-[.72rem] ${active ? "" : "text-text-faint"}`}>{count}</span>
+                  <span className={`[font-family:var(--font-mono)] text-xs ${active ? "" : "text-text-faint"}`}>{count}</span>
                 </button>
               );
             })}
@@ -155,7 +153,7 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
 
         {/* "Viewing now" status bar (Nielsen #1, #3, #6). */}
         {status === "success" ? (
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-border-subtle py-2.5 text-[.82rem] text-text-muted">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-border-subtle py-3 text-sm text-text-muted">
             <span>
               {ui.showing} <b className="[font-family:var(--font-mono)] font-medium text-text-main">{visible.length}</b> {ui.of}{" "}
               <span className="[font-family:var(--font-mono)]">{repos.length}</span> {repos.length === 1 ? ui.repoCountSingular : ui.repoCountPlural}
@@ -170,7 +168,7 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
               </button>
             ) : null}
             {syncedLabel ? (
-              <span className="w-full [font-family:var(--font-mono)] text-[.72rem] text-text-faint sm:ml-auto sm:w-auto">
+              <span className="w-full [font-family:var(--font-mono)] text-xs text-text-faint sm:ml-auto sm:w-auto">
                 {ui.syncedLabel} {syncedLabel}
               </span>
             ) : null}
@@ -228,29 +226,29 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener"
-                  className={`group grid gap-x-4 gap-y-0.5 border-b border-border-subtle py-3 transition-colors hover:bg-surface-2 sm:items-baseline ${columns}`}
+                  className={`group grid gap-x-4 gap-y-1 border-b border-border-subtle py-3 transition-colors hover:bg-surface-2 sm:items-baseline ${columns}`}
                 >
                   <span className="min-w-0">
-                    <span className="block truncate [font-family:var(--font-mono)] text-[.9rem] font-medium text-text-main group-hover:text-accent">
+                    <span className="block truncate [font-family:var(--font-mono)] text-sm font-medium text-text-main group-hover:text-accent">
                       {repo.name}
                     </span>
-                    <span className="block truncate text-[.84rem] text-text-muted" title={repo.description || undefined}>
+                    <span className="block truncate text-sm text-text-muted" title={repo.description || undefined}>
                       {repo.description || ui.noDescription}
                     </span>
                   </span>
                   {/* Mobile: meta on one line under the name. */}
-                  <span className="[font-family:var(--font-mono)] text-[.75rem] text-text-faint sm:text-[.8rem] sm:text-text-muted">
+                  <span className="[font-family:var(--font-mono)] text-xs text-text-faint sm:text-sm sm:text-text-muted">
                     {repo.language ?? "—"}
                     <span className="sm:hidden">
                       {showStars ? ` · ★ ${repo.stargazers_count}` : ""} · {monthYear(repo.updated_at, dates)}
                     </span>
                   </span>
                   {showStars ? (
-                    <span className="hidden text-right [font-family:var(--font-mono)] text-[.8rem] text-text-muted sm:block">
+                    <span className="hidden text-right [font-family:var(--font-mono)] text-sm text-text-muted sm:block">
                       {repo.stargazers_count}
                     </span>
                   ) : null}
-                  <span className="hidden text-right [font-family:var(--font-mono)] text-[.8rem] text-text-muted sm:block">
+                  <span className="hidden text-right [font-family:var(--font-mono)] text-sm text-text-muted sm:block">
                     {monthYear(repo.updated_at, dates)}
                   </span>
                 </a>
@@ -263,7 +261,7 @@ export function GithubRepos({ github, repos, status, syncedAt, ui, dates, locale
             className="pointer-events-none absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-t from-bg to-transparent pb-2"
             aria-live="polite"
           >
-            <span className="border border-text-main bg-bg px-3 py-0.5 [font-family:var(--font-mono)] text-[.72rem] text-text-main">
+            <span className="rounded-full border border-border-strong bg-bg px-3 py-1 [font-family:var(--font-mono)] text-xs text-text-main">
               +{moreBelow} {ui.moreBelow}
             </span>
           </div>

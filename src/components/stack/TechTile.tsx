@@ -19,7 +19,7 @@ function Glyph({ tech }: { tech: Tech }) {
     );
   }
   return (
-    <span className="[font-family:var(--font-mono)] text-[1.35rem] font-semibold leading-none text-accent" aria-hidden="true">
+    <span className="[font-family:var(--font-mono)] text-lg font-semibold leading-none text-accent" aria-hidden="true">
       {"{ }"}
     </span>
   );
@@ -29,12 +29,12 @@ function Glyph({ tech }: { tech: Tech }) {
 export function TechTile({ tech, className = "" }: { tech: Tech; className?: string }) {
   return (
     <div
-      className={`flex h-[78px] w-[78px] flex-col items-center justify-center gap-1.5 border-[1.5px] border-text-main bg-surface shadow-[3px_3px_0_var(--text)] ${className}`}
+      className={`flex h-[78px] w-[78px] flex-col items-center justify-center gap-2 rounded-2xl border border-border-strong bg-surface ${className}`}
       role="img"
       aria-label={tech.name}
     >
       <Glyph tech={tech} />
-      <span className="max-w-[70px] truncate [font-family:var(--font-mono)] text-[.58rem] uppercase tracking-wide text-text-muted">{tech.name}</span>
+      <span className="max-w-[70px] truncate [font-family:var(--font-mono)] text-xs uppercase tracking-wide text-text-muted">{tech.name}</span>
     </div>
   );
 }

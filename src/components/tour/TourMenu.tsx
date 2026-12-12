@@ -74,7 +74,7 @@ export function TourMenu({ eyebrow, items, content }: TourMenuProps) {
   }, [hovered, fine]);
 
   return (
-    <nav aria-label={eyebrow} className="container-shell pb-16 pt-10 md:pb-24">
+    <nav aria-label={eyebrow} className="container-shell pb-16 pt-12 md:pb-24">
       <div className="label-mono mb-4">{eyebrow}</div>
       <ol ref={listRef} className="border-t-[1.5px] border-text-main" onMouseLeave={() => setHovered(null)}>
         {items.map((item, i) => (
@@ -92,12 +92,12 @@ export function TourMenu({ eyebrow, items, content }: TourMenuProps) {
               onBlur={() => setHovered(null)}
               className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 border-b border-border-subtle py-3 transition-colors hover:text-accent md:grid-cols-[3.5rem_1fr_auto_auto] md:gap-6 md:py-4"
             >
-              <span className="[font-family:var(--font-mono)] text-[.8rem] text-text-faint">{String(i + 1).padStart(2, "0")}</span>
-              <span className="[font-family:var(--font-display)] text-[clamp(2rem,6vw,4.4rem)] font-semibold leading-[1] tracking-[-0.01em] transition-transform duration-300 group-hover:translate-x-3">
+              <span className="[font-family:var(--font-mono)] text-sm text-text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <span className="[font-family:var(--font-display)] text-display font-semibold leading-[1] tracking-[-0.01em] transition-transform duration-300 group-hover:translate-x-3">
                 {item.label}
               </span>
-              <span className="hidden text-right text-[.9rem] text-text-muted md:block">{item.hint}</span>
-              <span className="text-[1.6rem] leading-none transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+              <span className="hidden text-right text-sm text-text-muted md:block">{item.hint}</span>
+              <span className="text-xl leading-none transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                 →
               </span>
             </a>
@@ -109,7 +109,7 @@ export function TourMenu({ eyebrow, items, content }: TourMenuProps) {
         ? createPortal(
             <div
               ref={cardRef}
-              className="pointer-events-none fixed left-0 top-0 z-[140] h-[220px] w-[300px] border-[1.5px] border-text-main bg-surface p-4 opacity-0 shadow-[6px_6px_0_var(--accent)]"
+              className="pointer-events-none fixed left-0 top-0 z-[140] h-[220px] w-[300px] rounded-card border border-border-strong bg-surface p-4 opacity-0 float-shadow"
               aria-hidden="true"
             >
               {shown ? <TourPreview key={shown} id={shown} content={content} /> : null}

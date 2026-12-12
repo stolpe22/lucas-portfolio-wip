@@ -315,10 +315,10 @@ export function DiceNavigator({ navItems, ui, onNavigate }: DiceNavigatorProps) 
     <div className="pointer-events-none fixed bottom-3 left-3 z-[90] md:bottom-4 print:hidden" aria-label={ui.ariaLabel}>
       {isOpen && landedSectionId && bubblePosition ? (
         <div
-          className="fixed max-w-[min(320px,calc(100vw-32px))] border-[1.5px] border-text-main bg-surface px-3 py-2 text-xs text-text-main shadow-[4px_4px_0_var(--text)]"
+          className="fixed max-w-[min(320px,calc(100vw-32px))] rounded-pop border border-border-strong bg-surface px-3 py-2 text-xs text-text-main float-shadow"
           style={{ left: `${Math.max(16, Math.min(bubblePosition.x, window.innerWidth - 336))}px`, top: `${bubblePosition.y}px` }}
         >
-          <span className="block [font-family:var(--font-mono)] text-[10px] uppercase tracking-wide text-accent">{landedSection}</span>
+          <span className="block [font-family:var(--font-mono)] text-xs uppercase tracking-wide text-accent">{landedSection}</span>
           <span>{ui.sectionMessages[landedSectionId] ?? ""}</span>
         </div>
       ) : null}
@@ -333,17 +333,17 @@ export function DiceNavigator({ navItems, ui, onNavigate }: DiceNavigatorProps) 
         </button>
 
         {isOpen ? (
-          <div className="card-hard p-3">
-            <div className="text-[11px] [font-family:var(--font-mono)] text-accent">{ui.eyebrow}</div>
+          <div className="card-hard float-shadow p-3">
+            <div className="text-xs [font-family:var(--font-mono)] text-accent">{ui.eyebrow}</div>
             <div className="mt-1 [font-family:var(--font-heading)] text-sm font-semibold text-text-main">{ui.heading}</div>
             <p className="mt-1 max-w-[34ch] text-xs text-text-muted">{ui.subheading}</p>
-            <ol className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5">
+            <ol className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
               {availableSections.map((section, index) => {
                 const hit = landedSection === section.label;
                 return (
                   <li
                     key={section.href}
-                    className={`flex items-baseline gap-1.5 text-[11px] transition-colors ${hit ? "text-accent" : "text-text-muted"}`}
+                    className={`flex items-baseline gap-2 text-xs transition-colors ${hit ? "text-accent" : "text-text-muted"}`}
                   >
                     <span className={`w-3 text-right [font-family:var(--font-mono)] ${hit ? "text-accent" : "text-text-faint"}`}>{index + 1}</span>
                     {section.label}
@@ -351,8 +351,8 @@ export function DiceNavigator({ navItems, ui, onNavigate }: DiceNavigatorProps) 
                 );
               })}
             </ol>
-            <div className="mt-2 text-[11px] text-text-faint">{ui.clickHint}</div>
-            <div className="mt-2 min-h-4 [font-family:var(--font-mono)] text-[11px] text-accent">{landedSection ? `${ui.resultPrefix}: ${landedSection}` : ""}</div>
+            <div className="mt-2 text-xs text-text-faint">{ui.clickHint}</div>
+            <div className="mt-2 min-h-4 [font-family:var(--font-mono)] text-xs text-accent">{landedSection ? `${ui.resultPrefix}: ${landedSection}` : ""}</div>
           </div>
         ) : null}
 

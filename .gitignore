@@ -27,3 +27,6 @@ dist-ssr
 *.sw?
 
 .claude/
+
+# Notas e mockups locais (fora do git)
+_local_docs/

@@ -221,7 +221,7 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
     if (readoutRef.current) readoutRef.current.style.opacity = "0";
   };
 
-  // Cards tilt toward the cursor (3D), with a light that follows it (.spotlight).
+  // Cards tilt toward the cursor (3D).
   const onCardMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!fx) return;
     const el = event.currentTarget;
@@ -239,23 +239,11 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
       role="dialog"
       aria-modal="true"
       aria-label={ui.eyebrow}
-      data-light-area
       className="fixed inset-0 z-[200] flex flex-col overflow-y-auto overscroll-contain bg-bg animate-[overlay-in_.35s_ease-out] print:hidden"
     >
       {/* Frame decoration, behind everything. */}
       <div className="pointer-events-none fixed inset-0" aria-hidden="true">
         <div className="dot-grid opacity-70"></div>
-        <div className="dot-grid-lit"></div>
-        {fx ? (
-          <div
-            className="absolute inset-0 opacity-0 transition-opacity duration-300 [:root[data-pointer=on]_&]:opacity-100"
-            style={{ background: "radial-gradient(380px circle at var(--hx, -999px) var(--hy, -999px), var(--accent-soft), transparent 70%)" }}
-          ></div>
-        ) : null}
-        <div
-          className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[70px]"
-          style={{ background: "radial-gradient(circle, var(--accent-soft), transparent 70%)" }}
-        ></div>
         {watermark ? (
           <div
             key={watermark}
@@ -278,7 +266,7 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
           <span aria-hidden="true">←</span> {ui.back}
         </button>
         <span className="label-mono hidden sm:inline">{ui.eyebrow}</span>
-        <span className="[font-family:var(--font-mono)] text-[.85rem] text-text-muted" aria-live="polite">
+        <span className="[font-family:var(--font-mono)] text-sm text-text-muted" aria-live="polite">
           {active !== null ? (
             <>
               <span className="text-text-main">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
@@ -290,12 +278,12 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
         </div>
       </header>
 
-      <div className="container-shell relative pt-5">
-        <h2 className="[font-family:var(--font-heading)] text-[clamp(1.25rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">
+      <div className="container-shell relative pt-6">
+        <h2 className="[font-family:var(--font-heading)] text-xl md:text-2xl font-semibold leading-tight tracking-[-0.02em]">
           {data.heading}
         </h2>
-        <p className="mt-1.5 hidden text-[.95rem] text-text-muted sm:block">{data.subheading}</p>
-        <p className="mt-1 [font-family:var(--font-mono)] text-[.75rem] text-text-faint sm:hidden">{ui.swipeHint} →</p>
+        <p className="mt-2 hidden text-base text-text-muted sm:block">{data.subheading}</p>
+        <p className="mt-1 [font-family:var(--font-mono)] text-xs text-text-faint sm:hidden">{ui.swipeHint} →</p>
       </div>
 
       {/* The line: centered vertically, runs sideways; cards alternate above and below. */}
@@ -327,7 +315,7 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
                 <span className="absolute left-0 top-0 h-10 w-px -translate-y-1/2 bg-accent/70"></span>
                 <span
                   data-text
-                  className="absolute left-0 top-0 -translate-x-1/2 -translate-y-[38px] whitespace-nowrap bg-text-main px-2 py-0.5 [font-family:var(--font-mono)] text-[.66rem] text-bg"
+                  className="absolute left-0 top-0 -translate-x-1/2 -translate-y-[38px] whitespace-nowrap bg-text-main px-2 py-1 [font-family:var(--font-mono)] text-xs text-bg"
                 ></span>
               </div>
             ) : null}
@@ -350,7 +338,7 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
             {items.slice(1).map((m, i) => (
               <span
                 key={`gap-${m.date}-${m.title}`}
-                className="absolute top-1/2 whitespace-nowrap bg-bg px-2 [font-family:var(--font-mono)] text-[.66rem] text-text-faint"
+                className="absolute top-1/2 whitespace-nowrap bg-bg px-2 [font-family:var(--font-mono)] text-xs text-text-faint"
                 style={{
                   left: (xOf(i) + xOf(i + 1)) / 2,
                   transform: "translate(-50%, -50%)",
@@ -407,7 +395,7 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
 
                   {/* Year on the opposite side of the card. */}
                   <span
-                    className={`absolute -translate-x-1/2 [font-family:var(--font-mono)] text-[.72rem] transition-colors ${
+                    className={`absolute -translate-x-1/2 [font-family:var(--font-mono)] text-xs transition-colors ${
                       isActive ? "text-accent" : "text-text-faint"
                     }`}
                     style={{ left: x, ...(above ? { top: "calc(50% + 16px)" } : { bottom: "calc(50% + 16px)" }) }}
@@ -450,10 +438,10 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
                       type="button"
                       onClick={() => select(isActive ? null : i)}
                       aria-expanded={isActive}
-                      className={`spotlight w-full border-[1.5px] bg-surface p-3.5 text-left transition-[opacity,border-color,box-shadow,transform] duration-300 ${
+                      className={`w-full rounded-card border bg-surface p-4 text-left transition-[opacity,border-color,transform] duration-300 ${
                         isActive
-                          ? "border-text-main shadow-[6px_6px_0_var(--accent)]"
-                          : "border-text-main shadow-[3px_3px_0_var(--text)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--text)]"
+                          ? "border-accent outline outline-[1.5px] outline-accent"
+                          : "border-text-main hover:border-accent"
                       } ${dimmed ? "opacity-55 hover:opacity-100" : ""}`}
                       style={{
                         animation: reducedMotion ? undefined : "card-in .55s cubic-bezier(.22,.68,.35,1) both",
@@ -461,26 +449,26 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
                       }}
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-1.5 [font-family:var(--font-mono)] text-[.66rem] uppercase tracking-[0.08em] text-accent">
+                        <span className="flex items-center gap-2 [font-family:var(--font-mono)] text-xs uppercase tracking-[0.08em] text-accent">
                           <span className={`inline-block h-2 w-2 ${nodeShape(m.kind)}`}></span>
                           {ui.kinds[m.kind]}
                         </span>
-                        <span className="[font-family:var(--font-mono)] text-[.7rem] text-text-faint">{dateLabel(m.date)}</span>
+                        <span className="[font-family:var(--font-mono)] text-xs text-text-faint">{dateLabel(m.date)}</span>
                       </span>
-                      <span className={`mt-2 block font-semibold leading-snug text-text-main ${isActive ? "text-[1.05rem]" : "text-[.9rem]"}`}>
+                      <span className={`mt-2 block font-semibold leading-snug text-text-main ${isActive ? "text-base" : "text-sm"}`}>
                         {m.title}
                       </span>
 
                       {isActive && !phone ? (
                         <span className="block animate-[card-in_.4s_ease-out]">
-                          <span className="mt-2 block text-[.86rem] leading-relaxed text-text-muted">{m.description}</span>
-                          <span className="mt-3 grid gap-2 border-t border-border-subtle pt-3 text-[.78rem]">
+                          <span className="mt-2 block text-sm leading-relaxed text-text-muted">{m.description}</span>
+                          <span className="mt-3 grid gap-2 border-t border-border-subtle pt-3 text-xs">
                             <span>
-                              <span className="label-mono block !text-[.62rem]">{ui.roleAtTime}</span>
+                              <span className="label-mono block !text-xs">{ui.roleAtTime}</span>
                               <span className="text-text-main">{rolesLabel(idx(m.date), experience)}</span>
                             </span>
                             <span>
-                              <span className="label-mono block !text-[.62rem]">{prev ? ui.sinceLast : ui.firstOne}</span>
+                              <span className="label-mono block !text-xs">{prev ? ui.sinceLast : ui.firstOne}</span>
                               <span className="[font-family:var(--font-mono)] text-accent">
                                 {prev
                                   ? `${isApprox(prev, m) ? "≈ " : "+"}${gap(prev, m)}`
@@ -512,14 +500,14 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
             className="container-shell mb-3 max-h-[45vh] overflow-y-auto animate-[card-in_.35s_ease-out]"
             aria-live="polite"
           >
-            <div className="border-[1.5px] border-text-main bg-surface p-4 shadow-[4px_4px_0_var(--accent)]">
+            <div className="float-shadow rounded-pop border border-border-strong bg-surface p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-1.5 [font-family:var(--font-mono)] text-[.66rem] uppercase tracking-[0.08em] text-accent">
+                  <div className="flex items-center gap-2 [font-family:var(--font-mono)] text-xs uppercase tracking-[0.08em] text-accent">
                     <span className={`inline-block h-2 w-2 ${nodeShape(items[active].kind)}`}></span>
                     {ui.kinds[items[active].kind]} · {dateLabel(items[active].date)}
                   </div>
-                  <div className="mt-1.5 font-semibold leading-snug text-text-main">{items[active].title}</div>
+                  <div className="mt-2 font-semibold leading-snug text-text-main">{items[active].title}</div>
                 </div>
                 <button
                   type="button"
@@ -530,16 +518,16 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
                   ×
                 </button>
               </div>
-              <p className="mt-2 text-[.9rem] leading-relaxed text-text-muted">{items[active].description}</p>
-              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-border-subtle pt-3 text-[.78rem]">
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">{items[active].description}</p>
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-border-subtle pt-3 text-xs">
                 <div>
-                  <div className="label-mono !text-[.6rem]">{ui.roleAtTime}</div>
+                  <div className="label-mono !text-xs">{ui.roleAtTime}</div>
                   <div className="text-text-main">
                     {rolesLabel(idx(items[active].date), experience)}
                   </div>
                 </div>
                 <div>
-                  <div className="label-mono !text-[.6rem]">{active > 0 ? ui.sinceLast : ui.firstOne}</div>
+                  <div className="label-mono !text-xs">{active > 0 ? ui.sinceLast : ui.firstOne}</div>
                   <div className="[font-family:var(--font-mono)] text-accent">
                     {active > 0
                       ? `${isApprox(items[active - 1], items[active]) ? "≈ " : "+"}${gap(items[active - 1], items[active])}`
@@ -595,24 +583,24 @@ export function Milestones({ data, experience, ui, dates, onClose, next }: Miles
               →
             </button>
           </div>
-          <span className="hidden flex-1 text-center [font-family:var(--font-mono)] text-[.75rem] text-text-faint xl:inline">{ui.hint}</span>
+          <span className="hidden flex-1 text-center [font-family:var(--font-mono)] text-xs text-text-faint xl:inline">{ui.hint}</span>
           {next ? (
             <button type="button" onClick={next.onGo} aria-label={`${next.eyebrow}: ${next.label}`} className="group flex shrink-0 items-center gap-3 text-left">
               <span className="hidden flex-col sm:flex">
-                <span className="label-mono !text-[.62rem]">{next.eyebrow}</span>
-                <span className="[font-family:var(--font-display)] text-[clamp(1.25rem,2.6vw,1.9rem)] font-extrabold leading-none tracking-[-0.02em] transition-colors group-hover:text-accent">
+                <span className="label-mono !text-xs">{next.eyebrow}</span>
+                <span className="[font-family:var(--font-display)] text-xl md:text-2xl font-extrabold leading-none tracking-[-0.02em] transition-colors group-hover:text-accent">
                   {next.label}
                 </span>
               </span>
               <span
-                className="flex h-11 items-center justify-center gap-2 border-[1.5px] border-text-main bg-accent px-3 text-[1.2rem] text-on-accent shadow-[3px_3px_0_var(--text)] transition-transform group-hover:translate-x-1 sm:w-11 sm:px-0"
+                className="flex h-11 items-center justify-center gap-2 rounded-full border border-accent bg-accent px-4 text-lg text-on-accent transition-transform group-hover:translate-x-1 sm:w-11 sm:px-0"
                 aria-hidden="true"
               >
-                <span className="text-[.9rem] font-semibold sm:hidden">{next.label}</span>→
+                <span className="text-sm font-semibold sm:hidden">{next.label}</span>→
               </span>
             </button>
           ) : (
-            <span className="hidden text-right [font-family:var(--font-mono)] text-[.75rem] text-text-faint md:inline">{ui.hint}</span>
+            <span className="hidden text-right [font-family:var(--font-mono)] text-xs text-text-faint md:inline">{ui.hint}</span>
           )}
         </div>
       </div>

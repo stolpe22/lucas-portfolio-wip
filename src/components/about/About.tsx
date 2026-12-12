@@ -1,9 +1,7 @@
 import type { SiteContent } from "../../types/content";
 import { HelpTip } from "../shared/HelpTip";
-import { useRef, type ReactNode } from "react";
-import { useCascade, useCountUp, useSplitReveal } from "../../hooks/useFx";
-import { gsap, MOTION_OK, SplitText, useGSAP } from "../../lib/gsap";
-
+import type { ReactNode } from "react";
+import { useCountUp } from "../../hooks/useFx";
 import { compactDuration, monthIndex, workedMonths } from "../../lib/format";
 
 type Stat = SiteContent["about"]["stats"][number];
@@ -12,7 +10,7 @@ type Job = SiteContent["experience"]["items"][number];
 function CountUp({ text }: { text: string }) {
   const ref = useCountUp<HTMLSpanElement>(text);
   return (
-    <span ref={ref} className="[font-family:var(--font-display)] text-[clamp(2.2rem,4vw,2.9rem)] font-extrabold leading-none tracking-[-0.03em] text-text-main tabular-nums">
+    <span ref={ref} className="whitespace-nowrap [font-family:var(--font-display)] text-2xl font-extrabold leading-none tracking-[-0.03em] text-text-main tabular-nums lg:text-3xl">
       {text}
     </span>
   );
@@ -29,7 +27,7 @@ function Strip({ jobs, hot }: { jobs: Job[]; hot: (j: Job) => boolean }) {
   const first = jobs.reduce((x, j) => (monthIndex(j.start) < monthIndex(x.start) ? j : x), jobs[0]);
   return (
     <div>
-      <div className="relative h-3 border border-text-main bg-surface-2">
+      <div className="relative h-3 overflow-hidden rounded-full border border-border-strong bg-surface-2">
         {jobs.map((j) => (
           <span
             key={j.company + j.start}
@@ -39,7 +37,7 @@ function Strip({ jobs, hot }: { jobs: Job[]; hot: (j: Job) => boolean }) {
           />
         ))}
       </div>
-      <div className="mt-1.5 flex justify-between [font-family:var(--font-mono)] text-[.68rem] text-text-faint">
+      <div className="mt-2 flex justify-between [font-family:var(--font-mono)] text-xs text-text-faint">
         <span>{first?.start.slice(0, 4)}</span>
         <span>{new Date().getFullYear()}</span>
       </div>
@@ -50,13 +48,13 @@ function Strip({ jobs, hot }: { jobs: Job[]; hot: (j: Job) => boolean }) {
 /** Rising steps for a climb (intern -> developer -> coordinator). */
 function Ladder({ steps }: { steps: string[] }) {
   return (
-    <div className="flex items-end gap-1.5">
+    <div className="flex min-w-0 items-end gap-2">
       {steps.map((s, i) => (
-        <div key={s} className="flex flex-1 flex-col items-start gap-1">
-          <span className="[font-family:var(--font-mono)] text-[.62rem] uppercase tracking-wide text-text-faint">{s}</span>
+        <div key={s} className="flex min-w-0 flex-1 flex-col items-start gap-1" title={s}>
+          <span className="w-full truncate [font-family:var(--font-mono)] text-xs text-text-faint">{s}</span>
           <span
             data-seg
-            className={`block w-full border border-text-main ${i === steps.length - 1 ? "bg-accent" : "bg-surface-2"}`}
+            className={`block w-full rounded-t-md border border-border-strong ${i === steps.length - 1 ? "bg-accent" : "bg-surface-2"}`}
             style={{ height: `${10 + i * 12}px` }}
           />
         </div>
@@ -67,7 +65,7 @@ function Ladder({ steps }: { steps: string[] }) {
 
 function Names({ names, hot }: { names: string[]; hot?: (n: string) => boolean }) {
   return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="flex flex-wrap gap-2">
       {names.map((n) => (
         <li key={n} data-seg className={`tag ${hot?.(n) ? "border-accent text-accent" : "text-text-muted"}`}>
           {n}
@@ -109,65 +107,37 @@ export function About({ about, experience, helpLabel, lang }: AboutProps) {
       case "parallel":
         return { value: String(current.length), viz: <Names names={current.map((j) => shortCompany(j.company))} hot={() => true} /> };
       default:
-        return { value: stat.value ?? "", viz: stat.note ? <p className="text-[.85rem] leading-snug text-text-muted">{stat.note}</p> : null };
+        return { value: stat.value ?? "", viz: stat.note ? <p className="text-sm leading-snug text-text-muted">{stat.note}</p> : null };
     }
   };
-
-  const textRef = useRef<HTMLDivElement | null>(null);
-  const titleRef = useSplitReveal<HTMLHeadingElement>(about.heading);
-
-  // Reading spotlight: the story lights up word by word as you scroll through it.
-  useGSAP(
-    () => {
-      const el = textRef.current;
-      if (!el) return;
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const split = SplitText.create(el.querySelectorAll("p"), {
-          type: "words",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.fromTo(
-              self.words,
-              { opacity: 0.14 },
-              { opacity: 1, ease: "none", stagger: 0.05, scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 45%", scrub: true } },
-            ),
-        });
-        return () => split.revert();
-      });
-      return () => mm.revert();
-    },
-    { dependencies: [about.paragraphs.join("|")], revertOnUpdate: true },
-  );
-  const statsRef = useCascade<HTMLDListElement>("[data-card]", about.stats.map((st) => st.label).join("|"), { stagger: 0.08 });
 
   return (
     <section className="relative scroll-mt-16 py-16 md:py-24" id="sobre">
       <div className="container-shell">
-        <div className="grid gap-6 pt-6 md:grid-cols-[180px_1fr] md:gap-10">
+        <div className="grid gap-6 pt-6 md:grid-cols-[180px_1fr] md:gap-12">
           <div className="label-mono md:sticky md:top-24 md:self-start">{about.eyebrow}</div>
           <div className="min-w-0">
             <div className="max-w-[760px]">
-              <h2 ref={titleRef} className="mb-6 [font-family:var(--font-heading)] text-[clamp(1.6rem,3.2vw,2.3rem)] font-semibold leading-tight tracking-[-0.015em]">
+              <h2 className="mb-6 [font-family:var(--font-heading)] text-2xl md:text-3xl font-semibold leading-tight tracking-[-0.015em]">
                 {about.heading}
               </h2>
-              <div ref={textRef} className="space-y-5 text-[clamp(1.15rem,1.9vw,1.45rem)] leading-[1.55] text-text-main [&_strong]:font-semibold [&_strong]:text-accent">
+              <div className="space-y-6 text-lg md:text-xl leading-[1.55] text-text-main [&_strong]:font-semibold [&_strong]:text-accent">
                 {about.paragraphs.map((paragraph) => (
                   <p key={paragraph} dangerouslySetInnerHTML={{ __html: paragraph }}></p>
                 ))}
               </div>
             </div>
-            <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" ref={statsRef}>
+            <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {about.stats.map((stat) => {
                 const { value, viz } = render(stat);
                 return (
-                  <div key={stat.label} data-card className="card-hard card-hover flex flex-col gap-4 p-5">
+                  <div key={stat.label} data-card className="card-hard card-hover flex flex-col gap-4 p-6">
                     <div>
                       <dt className="flex items-start justify-between gap-2">
                         <CountUp text={value} />
                         <HelpTip text={stat.help} label={`${helpLabel}: ${stat.label}`} />
                       </dt>
-                      <dd className="mt-2 text-[.92rem] leading-snug text-text-muted">{stat.label}</dd>
+                      <dd className="mt-2 text-sm leading-snug text-text-muted">{stat.label}</dd>
                     </div>
                     {viz ? <div className="mt-auto">{viz}</div> : null}
                   </div>

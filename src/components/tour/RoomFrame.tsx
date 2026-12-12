@@ -16,12 +16,12 @@ interface RoomFrameProps {
  */
 export function RoomFrame({ index, total, label, ui, next, children }: RoomFrameProps) {
   return (
-    <div className="min-h-screen pt-20 md:pt-24">
-      <div className="container-shell mb-6 flex items-center justify-between gap-4 md:mb-10">
+    <div className="min-h-screen pt-24 md:pt-24">
+      <div className="container-shell mb-6 flex items-center justify-between gap-4 md:mb-12">
         <a href="#" className="btn btn-ghost btn-sm">
           <span aria-hidden="true">←</span> {ui.home}
         </a>
-        <span className="[font-family:var(--font-mono)] text-[.8rem] text-text-muted">
+        <span className="[font-family:var(--font-mono)] text-sm text-text-muted">
           <span className="text-text-main">{String(index + 1).padStart(2, "0")}</span> {ui.of} {String(total).padStart(2, "0")} ·{" "}
           <span className="uppercase tracking-wider">{label}</span>
         </span>
@@ -37,11 +37,11 @@ export function RoomFrame({ index, total, label, ui, next, children }: RoomFrame
           >
             <span>
               <span className="label-mono block">{ui.next}</span>
-              <span className="mt-2 block [font-family:var(--font-display)] text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-none">
+              <span className="mt-2 block [font-family:var(--font-display)] text-display font-semibold leading-none">
                 {next.label}
               </span>
             </span>
-            <span className="mb-2 text-[clamp(2rem,5vw,4rem)] leading-none transition-transform duration-300 group-hover:translate-x-3" aria-hidden="true">
+            <span className="mb-2 text-display leading-none transition-transform duration-300 group-hover:translate-x-3" aria-hidden="true">
               →
             </span>
           </a>

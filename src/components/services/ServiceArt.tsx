@@ -1,15 +1,16 @@
 import { BrandLogo } from "../shared/BrandLogo";
+import type { ServiceArtKind } from "../../types/content";
 
 /**
  * Small illustration per service card (viewBox 160 × 56). Elements are tagged for the card's
  * entrance timeline: [data-art-grow] grows up, [data-art-draw] is drawn, [data-art-pop] pops in,
  * [data-art-type] appears line by line. Without motion it just shows the finished drawing.
  */
-export function ServiceArt({ kind }: { kind: number }) {
+export function ServiceArt({ kind }: { kind: ServiceArtKind }) {
   const ink = "stroke-text-main";
   return (
     <svg viewBox="0 0 160 56" className="h-14 w-40 overflow-visible text-text-main" aria-hidden="true">
-      {kind === 0 ? (
+      {kind === "dashboards" ? (
         // Dashboards: bars + trend line.
         <g>
           <line x1="2" y1="52" x2="150" y2="52" className={ink} strokeWidth="1.2" />
@@ -32,7 +33,7 @@ export function ServiceArt({ kind }: { kind: number }) {
             strokeWidth="1.8"
           />
         </g>
-      ) : kind === 1 ? (
+      ) : kind === "pipelines" ? (
         // Pipelines: a DAG with Airflow and dbt.
         <g>
           <g fill="none" strokeWidth="1.4" className={ink}>
@@ -57,7 +58,7 @@ export function ServiceArt({ kind }: { kind: number }) {
             <BrandLogo name="dbt" x={136} y={30} size={20} />
           </g>
         </g>
-      ) : kind === 2 ? (
+      ) : kind === "apis" ? (
         // APIs: request + JSON answer typing in.
         <g className="[font-family:var(--font-mono)]" fontSize="9.5">
           <rect x="1" y="1" width="156" height="54" className="fill-surface-2" />
@@ -74,6 +75,54 @@ export function ServiceArt({ kind }: { kind: number }) {
           <text data-art-pop x="135" y="15.5" textAnchor="middle" fill="var(--bg)" fontSize="8.5">
             200
           </text>
+        </g>
+      ) : kind === "webapp" ? (
+        // Web systems: a browser window with sidebar, content rows and a primary button.
+        <g>
+          <rect x="1" y="1" width="156" height="54" rx="6" className="fill-surface stroke-text-main" strokeWidth="1.2" />
+          <line x1="1" y1="12" x2="157" y2="12" className={ink} strokeWidth="1.2" />
+          {[8, 15, 22].map((x) => (
+            <circle key={x} cx={x} cy="6.5" r="2" fill="var(--border-strong)" />
+          ))}
+          <rect data-art-grow x="7" y="18" width="30" height="31" rx="3" fill="var(--surface-2)" />
+          {[92, 70, 80].map((w, i) => (
+            <rect key={w} data-art-pop x="44" y={18 + i * 10} width={w} height="5" rx="2.5" fill="var(--border-strong)" />
+          ))}
+          <rect data-art-pop x="118" y="40" width="32" height="10" rx="5" fill="var(--accent)" />
+        </g>
+      ) : kind === "teams" ? (
+        // Teams & projects: a kanban board, one card moving to "done".
+        <g>
+          {[0, 1, 2].map((col) => (
+            <g key={col}>
+              <rect x={2 + col * 53} y="2" width="48" height="52" rx="5" fill="var(--surface-2)" />
+              <rect x={8 + col * 53} y="8" width="20" height="3" rx="1.5" fill="var(--border-strong)" />
+            </g>
+          ))}
+          {[
+            [8, 16],
+            [8, 30],
+            [61, 16],
+          ].map(([x, y]) => (
+            <rect key={x * 100 + y} data-art-pop x={x} y={y} width="36" height="10" rx="3" className="fill-surface stroke-text-main" strokeWidth="1" />
+          ))}
+          <rect data-art-pop x="114" y="16" width="36" height="10" rx="3" fill="var(--accent)" />
+          <path data-art-draw d="M 99 35 C 108 35 112 30 114 26" fill="none" stroke="var(--accent)" strokeWidth="1.4" />
+        </g>
+      ) : kind === "process" ? (
+        // Processes: a BPMN flow (start → task → gateway → task → end).
+        <g>
+          <g fill="none" strokeWidth="1.4" className={ink}>
+            <path data-art-draw d="M 15 28 L 26 28" />
+            <path data-art-draw d="M 58 28 L 70 28" />
+            <path data-art-draw d="M 94 28 L 106 28" />
+            <path data-art-draw d="M 138 28 L 146 28" />
+          </g>
+          <circle data-art-pop cx="9" cy="28" r="6" className="fill-surface stroke-text-main" strokeWidth="1.2" />
+          <rect data-art-pop x="26" y="17" width="32" height="22" rx="5" className="fill-surface stroke-text-main" strokeWidth="1.2" />
+          <path data-art-pop d="M 82 16 L 94 28 L 82 40 L 70 28 Z" fill="var(--accent)" />
+          <rect data-art-pop x="106" y="17" width="32" height="22" rx="5" className="fill-surface stroke-text-main" strokeWidth="1.2" />
+          <circle data-art-pop cx="152" cy="28" r="6" className="fill-text-main" />
         </g>
       ) : (
         // Automation & AI: n8n → OpenAI → done.

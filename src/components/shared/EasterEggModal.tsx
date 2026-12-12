@@ -40,21 +40,21 @@ export function EasterEggModal({ content, onClose }: EasterEggModalProps) {
         onClick={onClose}
       >
         <div
-          className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto card-hard p-8"
+          className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto card-hard float-shadow p-8"
           onClick={(event) => event.stopPropagation()}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label={content.closeAriaLabel}
-            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center border-[1.5px] border-text-main bg-surface text-text-muted transition hover:border-border-strong hover:text-text-main"
+            className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-strong bg-surface text-text-muted transition hover:border-border-strong hover:text-text-main"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
 
-          <h2 className="mb-4 pr-8 [font-family:var(--font-display)] text-accent text-[clamp(1.5rem,3.4vw,2rem)] font-bold">
+          <h2 className="mb-4 pr-8 [font-family:var(--font-display)] text-accent text-xl md:text-2xl font-bold">
             {content.title}
           </h2>
 

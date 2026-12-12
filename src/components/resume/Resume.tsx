@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import qrcode from "qrcode-generator";
-import type { SiteContent } from "../../types/content";
+import type { Focus, SiteContent } from "../../types/content";
+import { orderForResume } from "../../lib/focus";
 import { formatDuration, formatMonth, formatPeriod, monthsBetween, shortUrl } from "../../lib/format";
 
 /**
@@ -65,11 +66,17 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 interface ResumeProps {
+  /** Already filtered for the emphasis (see lib/focus.ts). */
   content: SiteContent;
+  /** Puts the jobs that matter most for the emphasis first. */
+  focus: Focus;
 }
 
-export function Resume({ content }: ResumeProps) {
+export function Resume({ content, focus }: ResumeProps) {
   const { resume, contact, skills, experience, initiatives, projects, education, ui } = content;
+  const resumeProjects = projects.items.filter(
+    (project) => project.resume === undefined || (Array.isArray(project.resume) && focus !== "all" && project.resume.includes(focus)),
+  );
   const dates = ui.dates;
   const labels = ui.resume;
 
@@ -77,7 +84,7 @@ export function Resume({ content }: ResumeProps) {
 
   return (
     <div
-      className="mx-auto w-[210mm] bg-white px-[12mm] py-[11mm] text-[8.4pt] leading-[1.38] [font-family:var(--font-body)] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]"
+      className="mx-auto w-[210mm] bg-white px-[12mm] py-[11mm] text-[8.4pt] leading-[1.38] [font-family:var(--font-resume)] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]"
       style={{ color: MUTED }}
       lang={content.meta.lang}
     >
@@ -101,7 +108,6 @@ export function Resume({ content }: ResumeProps) {
                 {shortUrl(contact.github)}
               </a>
             </div>
-            {resume.birthDate ? <div className="text-[8.2pt]">{resume.birthDate}</div> : null}
           </div>
           <a href={contact.linkedin} className="flex shrink-0 flex-col items-center" style={{ color: INK }}>
             <QrCode value={contact.linkedin} size="19mm" />
@@ -116,7 +122,7 @@ export function Resume({ content }: ResumeProps) {
       {/* Floats instead of grid: floats fragment across printed pages reliably in every browser. */}
       <div className="flow-root">
         {/* Sidebar */}
-        <aside className="float-left w-[31%] space-y-[10pt]">
+        <aside className="float-left w-[28%] space-y-[10pt]">
           <section>
             <Heading>{labels.skills}</Heading>
             <div className="flex flex-col gap-[4pt]">
@@ -183,11 +189,11 @@ export function Resume({ content }: ResumeProps) {
         </aside>
 
         {/* Main column */}
-        <main className="ml-[calc(31%+14pt)] space-y-[10pt]">
+        <main className="ml-[calc(28%+14pt)] space-y-[9pt]">
           <section>
             <Heading>{labels.experience}</Heading>
-            <div className="flex flex-col gap-[6.5pt]">
-              {experience.items.map((item) => (
+            <div className="flex flex-col gap-[5pt]">
+              {orderForResume(experience.items, focus).map((item) => (
                 <article key={`${item.company}-${item.start}`} className="break-inside-avoid">
                   <div className="text-[9.2pt] font-semibold" style={{ color: INK }}>
                     {item.role}
@@ -223,25 +229,32 @@ export function Resume({ content }: ResumeProps) {
             ))}
           </section>
 
+          {resumeProjects.length ? (
           <section>
             <Heading>{labels.projects}</Heading>
-            <div className="flex flex-col gap-[6pt]">
-              {projects.items.map((project) => (
+            <div className="flex flex-col gap-[4pt]">
+              {resumeProjects.map((project) => (
                 <article key={project.name} className="break-inside-avoid">
                   <div className="text-[9.2pt] font-semibold" style={{ color: INK }}>
                     {project.name} <span className="font-normal" style={{ color: MUTED }}>· {project.subtitle}</span>
                   </div>
-                  <p className="mt-[1.5pt]">{project.description}</p>
                   <p className="mt-[1.5pt]">
-                    <span className="font-medium" style={{ color: INK }}>
-                      {labels.technologies}:
-                    </span>{" "}
-                    {project.tech.join(", ")}
+                    {project.description}
+                    {project.tech.length ? (
+                      <>
+                        {" "}
+                        <span className="font-medium" style={{ color: INK }}>
+                          {labels.technologies}:
+                        </span>{" "}
+                        {project.tech.join(", ")}.
+                      </>
+                    ) : null}
                   </p>
                 </article>
               ))}
             </div>
           </section>
+          ) : null}
         </main>
       </div>
     </div>
